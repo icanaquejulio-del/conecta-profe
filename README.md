@@ -77,9 +77,19 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - Botón principal blanco dentro del hero para destacar sobre el azul.
 - Pasos de "Cómo funciona" en el inicio, también en tarjetas.
 - Modalidades y profesores llevan su botón "Pedir clase" al final de cada tarjeta.
+- Modalidades disponibles por ahora: **Virtual** y **Presencial** (sin "Ambas").
 - El mensaje del formulario solo aparece después de enviar.
 - En celular el menú se desliza de lado y todo baja a 1 columna.
 - Respeta la opción "menos animaciones" del sistema.
+
+## Datos que vendrán después
+
+Los profesores y las materias que se ven ahora son **ejemplos**. Cuando el usuario
+envíe la información real por WhatsApp, se reemplazan por esos datos.
+
+Más adelante esa información saldrá de una **base de datos** (PostgreSQL) con una
+API en **FastAPI**. Por ahora la página es solo front end: no envía nada a ningún
+servidor ni usa WhatsApp todavía.
 
 ## En GitHub Pages
 
