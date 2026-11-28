@@ -80,6 +80,26 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - En celular el menú se desliza de lado y todo baja a 1 columna.
 - Respeta la opción "menos animaciones" del sistema.
 
+## En GitHub Pages
+
+- Repo: https://github.com/icanaquejulio-del/conecta-profe
+- Web: https://icanaquejulio-del.github.io/conecta-profe/
+
+Para activar Pages (una sola vez):
+
+1. Abre https://github.com/icanaquejulio-del/conecta-profe/settings/pages
+2. En **Build and deployment** elige **Deploy from a branch**.
+3. Elige la rama `main` y la carpeta `/ (root)`. Guarda.
+4. Espera 1 o 2 minutos y abre la web.
+
+Cuando cambies archivos, en esta carpeta:
+
+```powershell
+git add .
+git commit -m "cambios en la pagina"
+git push
+```
+
 ## Retos para practicar
 
 1. Cambia el color azul: modifica `--azul` en `styles.css`.
