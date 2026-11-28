@@ -432,55 +432,6 @@ nav a.activo:hover {
   line-height: 1.5;
 }
 
-/* ===================== PREGUNTAS FRECUENTES ===================== */
-
-.faq {
-  max-width: 740px;
-  margin: 34px auto 0;
-  display: grid;
-  gap: 12px;
-}
-
-.faq details {
-  background: var(--blanco);
-  border: 1px solid var(--borde);
-  border-radius: 16px;
-  padding: 16px 18px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-  transition: border-color 0.15s;
-}
-
-.faq details:hover {
-  border-color: #bfdbfe;
-}
-
-.faq summary {
-  cursor: pointer;
-  font-weight: 700;
-  list-style: none;
-}
-
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq summary::after {
-  content: "+";
-  float: right;
-  color: var(--azul);
-  font-size: 18px;
-}
-
-.faq details[open] summary::after {
-  content: "−";
-}
-
-.faq p {
-  color: var(--gris);
-  font-size: 14px;
-  margin-top: 12px;
-}
-
 .enlace-profe,
 .enlace-tarjeta {
   display: inline-block;
@@ -932,10 +883,6 @@ footer {
 
   .materia-desc {
     min-height: 0;
-  }
-
-  .faq details {
-    padding: 14px;
   }
 
   .formulario {

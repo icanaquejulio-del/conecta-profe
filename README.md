@@ -6,8 +6,8 @@ Todavía no tiene base de datos ni servidor de verdad.
 ## Cómo se ve
 
 Al abrir aparece **solo el inicio**: texto grande en dos líneas, dos botones
-y **"Cómo funciona"** completo (3 pasos + preguntas frecuentes). Ya no hay
-que dar clic en el menú para verlo: ese contenido vive dentro del `index.html`.
+y **"Cómo funciona"** con 3 pasos. Ya no hay que dar clic en el menú para verlo:
+ese contenido vive dentro del `index.html`.
 
 Al dar clic en el menú, **el inicio desaparece** y aparece solo una sección
 (la cabecera y el pie siguen visibles). Al volver a Inicio, el inicio regresa:
@@ -118,7 +118,7 @@ git push
 2. Cambia el texto grande del inicio en `index.html`.
 3. Agrega una materia en `materias.html` (copia un `button` con su `data-materia`).
 4. Agrega un profesor en `profesores.html`.
-5. Agrega una pregunta nueva en `index.html` (copia un `<details>`).
+5. Cambia el texto de los 3 pasos en `index.html`.
 6. Crea `ayuda.html`, agrégalo a `rutas` en `script.js` y pon un link en el menú.
 
 Cuando termines, seguimos con la parte de servidor (full stack).
