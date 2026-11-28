@@ -8,11 +8,13 @@
         <label>
           Tu nombre
           <input id="nombre" name="nombre" type="text" placeholder="Ej. Juan Pérez" autocomplete="name" maxlength="60" required>
+          <small class="campo-error" id="error-nombre" aria-live="polite"></small>
         </label>
 
         <label>
           WhatsApp
           <input id="telefono" name="telefono" type="tel" placeholder="987654321" inputmode="numeric" autocomplete="tel" maxlength="15" required>
+          <small class="campo-error" id="error-telefono" aria-live="polite"></small>
         </label>
 
         <label>
@@ -38,6 +40,7 @@
         <label class="completo">
           Tu zona o ciudad
           <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Miraflores, Lima" autocomplete="address-level2" maxlength="80" required>
+          <small class="campo-error" id="error-ciudad" aria-live="polite"></small>
         </label>
 
         <label class="completo">
@@ -54,6 +57,7 @@
       <div id="resumen" class="resumen" hidden>
         <strong>Tu solicitud</strong>
         <p id="resumen-texto"></p>
+        <button id="btn-copiar" class="btn-copiar" type="button">Copiar mensaje</button>
       </div>
 
       <p class="ayuda">Cuando esté listo el WhatsApp, te escribiremos para confirmar.</p>

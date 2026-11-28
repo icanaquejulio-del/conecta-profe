@@ -592,6 +592,83 @@ nav a.activo:hover {
   font-weight: 800;
 }
 
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.etiquetas .etiqueta-verde {
+  margin-top: 0;
+}
+
+.etiqueta-modalidad {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.etiqueta-modalidad.virtual {
+  background: var(--azul-claro);
+  color: var(--azul-oscuro);
+}
+
+.etiqueta-modalidad.presencial {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Filtro de profesores por materia */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.filtro {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gris);
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.filtro:hover {
+  border-color: #bfdbfe;
+  color: var(--azul);
+}
+
+.filtro.activo {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--blanco);
+}
+
+.filtro-vacio {
+  max-width: 560px;
+  margin: 0 auto 24px;
+  text-align: center;
+  color: var(--gris);
+  font-size: 14px;
+}
+
+.profesor.filtrado {
+  display: none;
+}
+
 /* ===================== MATERIAS ===================== */
 
 .materias-grid {
@@ -693,6 +770,24 @@ nav a.activo:hover {
   background: #fbfdff;
 }
 
+/* Validación en vivo: el campo se marca en rojo si falta su dato */
+.formulario .invalido {
+  border-color: #dc2626;
+  background: #fff5f5;
+}
+
+.campo-error {
+  display: block;
+  margin-top: 4px;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.campo-error:empty {
+  display: none;
+}
+
 .formulario input:focus,
 .formulario select:focus,
 .formulario textarea:focus {
@@ -750,6 +845,24 @@ nav a.activo:hover {
   color: var(--gris);
   font-size: 14px;
   overflow-wrap: break-word;
+}
+
+.btn-copiar {
+  font-family: inherit;
+  margin-top: 12px;
+  background: var(--blanco);
+  border: 1px solid var(--azul);
+  color: var(--azul);
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-copiar:hover {
+  background: var(--azul);
+  color: var(--blanco);
 }
 
 /* ===================== BOTÓN VOLVER ARRIBA ===================== */

@@ -69,9 +69,14 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - Botón flotante **↑** para volver arriba al bajar.
 - El botón **atrás** del navegador funciona.
 - Materias en tarjetas clicables que rellenan el formulario.
+- Profesores con **etiquetas Virtual / Presencial** y filtro por materia.
+- Al elegir una materia, queda marcada en el filtro de Profesores.
 - Diseño adaptable: 3 columnas en escritorio, 2 en tablet y 1 en celular.
 - Formulario con campos obligatorios, contador de letras y mensaje de confirmación.
+- **Validación en vivo**: los campos vacíos o el WhatsApp inválido se marcan en rojo.
 - Al enviar, aparece un **resumen** con nombre, materia, modalidad, zona y WhatsApp.
+- Botón **Copiar mensaje** para pegar la solicitud en WhatsApp.
+- Etiquetas Open Graph para que el enlace tenga buena vista previa al compartirlo.
 - Estilo azul clásico: hero azul con texto blanco y resaltado amarillo.
 - Menú con pastillas, tarjetas redondeadas y botones con sombra suave.
 - Botón principal blanco dentro del hero para destacar sobre el azul.

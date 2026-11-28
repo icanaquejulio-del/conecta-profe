@@ -70,6 +70,7 @@ const cache = {};                              // aquí guardamos lo que ya se c
 const contenido = document.getElementById("contenido");
 const enlacesMenu = document.querySelectorAll(".cabecera nav a");
 let ultimaPeticion = 0;
+let materiaFiltro = "Todos";                   // recuerda el filtro de profesores
 
 
 /* ---------- 3) Marcar el link activo del menú ---------- */
@@ -86,6 +87,32 @@ function marcarActivo(clave) {
       enlace.removeAttribute("aria-current");
     }
   });
+}
+
+
+/* ---------- 3b) Filtrar profesores por materia ---------- */
+
+function aplicarFiltro(materia) {
+  materiaFiltro = materia || "Todos";
+
+  const tarjetas = document.querySelectorAll("#profesores .profesor");
+  const botones = document.querySelectorAll("#profesores .filtro");
+  let visibles = 0;
+
+  tarjetas.forEach(function (tarjeta) {
+    const materias = (tarjeta.dataset.materias || "").split(" ");
+    const coincide =
+      materiaFiltro === "Todos" || materias.indexOf(materiaFiltro) !== -1;
+    tarjeta.classList.toggle("filtrado", !coincide);
+    if (coincide) visibles++;
+  });
+
+  botones.forEach(function (boton) {
+    boton.classList.toggle("activo", boton.dataset.filtro === materiaFiltro);
+  });
+
+  const vacio = document.getElementById("filtro-vacio");
+  if (vacio) vacio.hidden = visibles !== 0;
 }
 
 
@@ -134,6 +161,10 @@ async function mostrar(clave, guardarHistorial = true) {
       history.pushState(null, "", "#" + clave);
     }
 
+    if (clave === "profesores") {
+      aplicarFiltro(materiaFiltro);
+    }
+
     if (clave === "pedir-clase") {
       inicializarFormulario();
     }
@@ -164,14 +195,24 @@ document.addEventListener("click", async function (evento) {
     cerrarMenu();
   }
 
+  // Si hiciste clic en un botón del filtro de profesores...
+  const botonFiltro = evento.target.closest("[data-filtro]");
+  if (botonFiltro) {
+    evento.preventDefault();
+    aplicarFiltro(botonFiltro.dataset.filtro);
+    return;
+  }
+
   // Si hiciste clic en una materia del listado...
   const botonMateria = evento.target.closest("[data-materia]");
   if (botonMateria) {
     evento.preventDefault();
+    const materia = botonMateria.dataset.materia;
+    materiaFiltro = materia === "Otra" ? "Todos" : materia;
     await mostrar("pedir-clase");
     const selector = document.getElementById("materia");
     if (selector) {
-      selector.value = botonMateria.dataset.materia;
+      selector.value = materia;
     }
     return;
   }
@@ -213,6 +254,7 @@ function inicializarFormulario() {
   const mensaje = document.getElementById("mensaje");
   const resumen = document.getElementById("resumen");
   const resumenTexto = document.getElementById("resumen-texto");
+  const btnCopiar = document.getElementById("btn-copiar");
   const notas = document.getElementById("notas");
   const contador = document.getElementById("contador");
 
@@ -220,6 +262,72 @@ function inicializarFormulario() {
   if (notas && contador) {
     notas.addEventListener("input", function () {
       contador.textContent = notas.value.length + "/300";
+    });
+  }
+
+  // Validación en vivo de los campos obligatorios.
+  const campos = [
+    { id: "nombre", error: "error-nombre" },
+    { id: "telefono", error: "error-telefono", telefono: true },
+    { id: "ciudad", error: "error-ciudad" }
+  ];
+
+  campos.forEach(function (campo) {
+    const input = document.getElementById(campo.id);
+    const error = document.getElementById(campo.error);
+    if (!input || !error) return;
+
+    function validar() {
+      const valor = input.value.trim();
+      let aviso = "";
+
+      if (!valor) {
+        aviso = "Este dato es obligatorio";
+      } else if (campo.telefono && !/^\d{7,15}$/.test(valor.replace(/\s/g, ""))) {
+        aviso = "Escribe un número de 7 a 15 dígitos";
+      }
+
+      input.classList.toggle("invalido", Boolean(aviso));
+      input.setAttribute("aria-invalid", aviso ? "true" : "false");
+      error.textContent = aviso;
+    }
+
+    input.addEventListener("input", validar);
+    input.addEventListener("blur", validar);
+  });
+
+  // Copiar el resumen para pegarlo en WhatsApp.
+  if (btnCopiar) {
+    btnCopiar.addEventListener("click", function () {
+      const texto =
+        "Hola Conecta Profe, quiero pedir una clase.\n" +
+        (resumenTexto ? resumenTexto.textContent : "");
+
+      // Forma clásica: funciona incluso si el navegador no da permiso.
+      let copiado = false;
+      try {
+        const temporal = document.createElement("textarea");
+        temporal.value = texto;
+        temporal.style.position = "fixed";
+        temporal.style.opacity = "0";
+        document.body.appendChild(temporal);
+        temporal.select();
+        copiado = document.execCommand("copy");
+        temporal.remove();
+      } catch (error) {
+        copiado = false;
+      }
+
+      // Si no funcionó, lo intentamos con la API moderna (sin esperar).
+      if (!copiado && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).catch(function () {});
+        copiado = true;
+      }
+
+      btnCopiar.textContent = copiado ? "¡Copiado!" : "No se pudo copiar";
+      setTimeout(function () {
+        btnCopiar.textContent = "Copiar mensaje";
+      }, 1800);
     });
   }
 

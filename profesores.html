@@ -4,33 +4,55 @@
       <h2>Conoce a algunos profesores</h2>
       <p class="nota">Son ejemplos. Después los cambiaremos por tus profesores reales.</p>
 
+      <!-- Filtro por materia -->
+      <div class="filtros" role="group" aria-label="Filtrar profesores por materia">
+        <button type="button" class="filtro activo" data-filtro="Todos">Todos</button>
+        <button type="button" class="filtro" data-filtro="Matemáticas">Matemáticas</button>
+        <button type="button" class="filtro" data-filtro="Física">Física</button>
+        <button type="button" class="filtro" data-filtro="Inglés">Inglés</button>
+        <button type="button" class="filtro" data-filtro="Programación">Programación</button>
+      </div>
+
+      <p id="filtro-vacio" class="filtro-vacio" hidden>
+        Todavía no hay profesores de esa materia. Escríbenos al pedir la clase.
+      </p>
+
       <div class="tarjetas">
 
-        <article class="tarjeta profesor">
+        <article class="tarjeta profesor" data-materias="Matemáticas Física">
           <!-- Iniciales dentro del círculo: se ve más limpio que un emoji -->
           <p class="foto">AG</p>
           <h3>Ana García</h3>
           <p class="detalle">Matemáticas y Física</p>
-          <p>Virtual y presencial · Miraflores</p>
-          <span class="etiqueta-verde">Disponible</span>
+          <p>Virtual · Miraflores</p>
+          <div class="etiquetas">
+            <span class="etiqueta-modalidad virtual">Virtual</span>
+            <span class="etiqueta-verde">Disponible</span>
+          </div>
           <a href="pedir-clase.html" data-seccion="pedir-clase" class="enlace-profe">Pedir clase →</a>
         </article>
 
-        <article class="tarjeta profesor">
+        <article class="tarjeta profesor" data-materias="Matemáticas">
           <p class="foto">LP</p>
           <h3>Luis Pérez</h3>
           <p class="detalle">Matemáticas</p>
           <p>Presencial · San Isidro</p>
-          <span class="etiqueta-verde">Disponible</span>
+          <div class="etiquetas">
+            <span class="etiqueta-modalidad presencial">Presencial</span>
+            <span class="etiqueta-verde">Disponible</span>
+          </div>
           <a href="pedir-clase.html" data-seccion="pedir-clase" class="enlace-profe">Pedir clase →</a>
         </article>
 
-        <article class="tarjeta profesor">
+        <article class="tarjeta profesor" data-materias="Inglés Programación">
           <p class="foto">MR</p>
           <h3>Marta Ruiz</h3>
           <p class="detalle">Inglés y Programación</p>
-          <p>Solo virtual</p>
-          <span class="etiqueta-verde">Disponible</span>
+          <p>Virtual · Desde donde estés</p>
+          <div class="etiquetas">
+            <span class="etiqueta-modalidad virtual">Virtual</span>
+            <span class="etiqueta-verde">Disponible</span>
+          </div>
           <a href="pedir-clase.html" data-seccion="pedir-clase" class="enlace-profe">Pedir clase →</a>
         </article>
 
