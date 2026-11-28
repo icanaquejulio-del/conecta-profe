@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Esto va en la cabeza: no se ve, pero le dice al navegador cómo leer la página -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conecta Profe: clases virtuales y presenciales con el profesor que mejor se adapta a ti.">
+  <meta name="theme-color" content="#2563eb">
+  <title>ConectaProfe</title>
+
+  <!-- El icono que aparece en la pestaña del navegador -->
+  <link rel="icon" href="img/logo.png" type="image/jpeg">
+
+  <!-- Aquí enganchamos el CSS (los colores y el diseño) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <!-- Tu logo: la imagen está en la carpeta img -->
+      <img src="img/logo.png" alt="Logo de Conecta Profe" class="logo-imagen">
+      <nav>
+        <!-- data-seccion le dice al JavaScript qué archivo debe mostrar -->
+        <a href="index.html" data-seccion="inicio" class="activo">Inicio</a>
+        <a href="materias.html" data-seccion="materias">Materias</a>
+        <a href="modalidades.html" data-seccion="modalidades">Modalidades</a>
+        <a href="profesores.html" data-seccion="profesores">Profesores</a>
+      </nav>
+
+      <!-- Botón pequeño a la derecha para pedir clase -->
+      <a href="#pedir-clase" data-seccion="pedir-clase" class="boton-header">Pedir clase</a>
+    </div>
+  </header>
+
+  <!-- ============ INICIO (se esconde al abrir otra sección) ============ -->
+  <div id="inicio">
+  <section class="hero">
+    <div class="contenedor">
+      <span class="etiqueta-hero"><span class="punto-vivo"></span> Clases virtuales y presenciales</span>
+
+      <h1>Aprende con<br><span class="resaltado">el profesor ideal para ti</span></h1>
+
+      <p class="bajada">
+        Matemáticas, inglés y más. Cerca de tu casa o desde donde estés.
+        Nosotros te mostramos opciones, <strong>tú decides</strong>.
+      </p>
+
+      <div class="botones">
+        <button id="btn-ver-profesores" data-seccion="profesores" class="boton boton-azul">Ver profesores →</button>
+        <a href="#pedir-clase" data-seccion="pedir-clase" class="boton boton-blanco">Pedir clase →</a>
+      </div>
+  </section>
+
+  <!-- ============ CÓMO FUNCIONA (ahora vive aquí, en el index) ============ -->
+  <section class="seccion seccion-clara">
+    <div class="contenedor">
+      <h2>¿Cómo funciona?</h2>
+      <p class="nota">Son solo tres pasos. Sin complicaciones.</p>
+
+      <div class="pasos">
+        <article class="paso">
+          <span class="paso-num">01</span>
+          <h3>Cuéntanos qué necesitas</h3>
+          <p>Dinos la materia, si quieres la clase virtual o presencial y tu zona.</p>
+        </article>
+
+        <article class="paso">
+          <span class="paso-num">02</span>
+          <h3>Te mostramos profesores</h3>
+          <p>Buscamos quien esté más cerca y con más disponibilidad para ti.</p>
+        </article>
+
+        <article class="paso">
+          <span class="paso-num">03</span>
+          <h3>Tú eliges</h3>
+          <p>Nos escribes por WhatsApp y acuerdan el día de la clase.</p>
+        </article>
+      </div>
+
+      <p class="nota nota-final">La última palabra siempre es tuya.</p>
+
+      <!-- Preguntas frecuentes: se abren al dar clic -->
+      <div class="faq">
+        <details>
+          <summary>¿Tengo que pagar algo para pedir la clase?</summary>
+          <p>No. Por ahora solo pides la clase y te escribimos por WhatsApp para acordar los detalles.</p>
+        </details>
+
+        <details>
+          <summary>¿Quién elige al profesor?</summary>
+          <p>Tú. Te mostramos los profesores que mejor encajan y tú decides con quién quieres aprender.</p>
+        </details>
+
+        <details>
+          <summary>¿Puedo tomar clases virtuales?</summary>
+          <p>Sí. Puedes elegir virtual, presencial o ambas, según lo que te quede mejor.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  </div><!-- /#inicio -->
+
+  <!-- Aquí aparece UNA sección a la vez, al dar clic en el menú -->
+  <main id="contenido"></main>
+
+  <!-- ============ PIE ============ -->
+  <footer>
+    <div class="contenedor">
+      <!-- El año lo pondrá el JavaScript automáticamente -->
+      <p>© <span id="anio"></span> Conecta Profe.</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante que aparece al bajar -->
+  <button id="btn-arriba" class="btn-arriba" type="button" aria-label="Volver arriba">↑</button>
+
+  <!-- Al final se carga el JavaScript, después de que la página ya existe -->
+  <script src="script.js"></script>
+</body>
+</html>

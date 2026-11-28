@@ -1,0 +1,60 @@
+  <!-- ============ PEDIR CLASE / FORMULARIO ============ -->
+  <section id="pedir-clase" class="seccion">
+    <div class="contenedor">
+      <h2>Pide tu clase</h2>
+      <p class="nota">Llena el formulario. Por ahora solo es una demostración: no envía nada a ningún servidor.</p>
+
+      <form id="formulario" class="formulario">
+        <label>
+          Tu nombre
+          <input id="nombre" name="nombre" type="text" placeholder="Ej. Juan Pérez" autocomplete="name" maxlength="60" required>
+        </label>
+
+        <label>
+          WhatsApp
+          <input id="telefono" name="telefono" type="tel" placeholder="987654321" inputmode="numeric" autocomplete="tel" maxlength="15" required>
+        </label>
+
+        <label>
+          Materia
+          <select id="materia" name="materia">
+            <option>Matemáticas</option>
+            <option>Física</option>
+            <option>Inglés</option>
+            <option>Programación</option>
+            <option>Química</option>
+            <option>Otra</option>
+          </select>
+        </label>
+
+        <label>
+          Modalidad
+          <select id="modalidad" name="modalidad">
+            <option>Presencial</option>
+            <option>Virtual</option>
+            <option>Ambas</option>
+            <option>Me da igual</option>
+          </select>
+        </label>
+
+        <label class="completo">
+          Tu zona o ciudad
+          <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Miraflores, Lima" autocomplete="address-level2" maxlength="80" required>
+        </label>
+
+        <label class="completo">
+          Cuéntanos un poco más
+          <textarea id="notas" name="notas" rows="3" maxlength="300" placeholder="Ej. Quiero reforzar álgebra para un examen"></textarea>
+        </label>
+
+        <p id="contador" class="contador">0/300</p>
+
+        <button class="boton boton-azul completo" type="submit">Enviar solicitud →</button>
+      </form>
+
+      <p class="ayuda">Después te escribiremos por WhatsApp para confirmar.</p>
+
+      <!-- Aquí el JavaScript escribirá un mensaje -->
+      <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+    </div>
+  </section>

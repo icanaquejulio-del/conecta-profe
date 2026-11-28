@@ -1,0 +1,92 @@
+# Conecta Profe — mi primera página
+
+Página informativa hecha con **HTML + CSS + un poquito de JavaScript**.
+Todavía no tiene base de datos ni servidor de verdad.
+
+## Cómo se ve
+
+Al abrir aparece **solo el inicio**: texto grande en dos líneas, dos botones
+y **"Cómo funciona"** completo (3 pasos + preguntas frecuentes). Ya no hay
+que dar clic en el menú para verlo: ese contenido vive dentro del `index.html`.
+
+Al dar clic en el menú, **el inicio desaparece** y aparece solo una sección
+(la cabecera y el pie siguen visibles). Al volver a Inicio, el inicio regresa:
+
+- **Inicio** → limpia la pantalla y vuelve arriba
+- **Materias** → haz clic en una materia y se abre el formulario con esa materia ya elegida
+- **Modalidades** → virtual, presencial o ambas
+- **Profesores** → ejemplos, cada tarjeta lleva al formulario
+
+"Contacto" ya no existe: para abrir el formulario usa el botón **Pedir clase**
+del header (o los botones del inicio y de cada profesor).
+
+## Cómo abrirla
+
+Las secciones están en archivos separados, así que hay que usar un servidorcito
+local (Python ya está instalado). Yo lo dejé encendido, pero si lo apagas:
+
+1. Abre PowerShell en esta carpeta.
+2. Escribe:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" -m http.server 8000
+```
+
+3. En el navegador abre:
+
+```text
+http://127.0.0.1:8000
+```
+
+Para apagarlo: **Ctrl + C** en PowerShell.
+
+## Estructura (todos los archivos en la misma carpeta)
+
+```text
+pagina-clases/
+├── index.html            → cabecera, inicio y pie (siempre visible)
+├── styles.css            → colores, diseño y versión celular
+├── script.js             → decide qué sección mostrar
+├── materias.html         → sección del menú
+├── modalidades.html      → sección del menú
+├── profesores.html       → sección del menú
+├── pedir-clase.html      → el formulario (sin link en el menú)
+├── README.md             → esta guía
+└── img/
+    ├── logo.png
+    └── favicon.jpeg
+```
+
+Cada link del menú tiene `data-seccion="..."`. El JavaScript lee ese dato,
+busca el archivo **en esta misma carpeta** y lo pone dentro de `#contenido`.
+Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas.
+
+## Detalles que ya tiene
+
+- Menú con el link activo resaltado.
+- Botones "Pedir clase" en el header, en el inicio y en cada profesor.
+- Botón flotante **↑** para volver arriba al bajar.
+- El botón **atrás** del navegador funciona.
+- Materias en tarjetas clicables que rellenan el formulario.
+- Diseño adaptable: 3 columnas en escritorio, 2 en tablet y 1 en celular.
+- Preguntas frecuentes que se despliegan.
+- Formulario con campos obligatorios, contador de letras y mensaje de confirmación.
+- Estilo azul clásico: hero azul con texto blanco y resaltado amarillo.
+- Menú con pastillas, tarjetas redondeadas y botones con sombra suave.
+- Botón principal blanco dentro del hero para destacar sobre el azul.
+- Pasos de "Cómo funciona" en el inicio, también en tarjetas.
+- Modalidades y profesores llevan su botón "Pedir clase" al final de cada tarjeta.
+- El mensaje del formulario solo aparece después de enviar.
+- En celular el menú se desliza de lado y todo baja a 1 columna.
+- Respeta la opción "menos animaciones" del sistema.
+
+## Retos para practicar
+
+1. Cambia el color azul: modifica `--azul` en `styles.css`.
+2. Cambia el texto grande del inicio en `index.html`.
+3. Agrega una materia en `materias.html` (copia un `button` con su `data-materia`).
+4. Agrega un profesor en `profesores.html`.
+5. Agrega una pregunta nueva en `index.html` (copia un `<details>`).
+6. Crea `ayuda.html`, agrégalo a `rutas` en `script.js` y pon un link en el menú.
+
+Cuando termines, seguimos con la parte de servidor (full stack).
