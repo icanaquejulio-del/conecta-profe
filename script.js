@@ -116,6 +116,28 @@ function aplicarFiltro(materia) {
 }
 
 
+/* ---------- 3c) Precargar al pasar el mouse ---------- */
+
+const enlacesVistos = new WeakSet();
+
+async function precargar(clave) {
+  if (!rutas[clave] || cache[clave]) return;
+  try {
+    const respuesta = await fetch(rutas[clave]);
+    if (respuesta.ok) cache[clave] = await respuesta.text();
+  } catch (error) {
+    // Si falla, el clic normal ya mostrará el aviso de error.
+  }
+}
+
+document.addEventListener("mouseover", function (evento) {
+  const enlace = evento.target.closest("[data-seccion]");
+  if (!enlace || enlacesVistos.has(enlace)) return;
+  enlacesVistos.add(enlace);
+  precargar(enlace.dataset.seccion);
+});
+
+
 /* ---------- 4) Mostrar una sección ---------- */
 
 async function mostrar(clave, guardarHistorial = true) {
@@ -193,6 +215,20 @@ document.addEventListener("click", async function (evento) {
   // Si el menú está abierto y haces clic fuera de la cabecera, se cierra.
   if (menu && menu.classList.contains("abierto") && !evento.target.closest(".cabecera")) {
     cerrarMenu();
+  }
+
+  // Si hiciste clic en una zona: abre el formulario y rellena el campo.
+  const botonZona = evento.target.closest("[data-zona]");
+  if (botonZona) {
+    evento.preventDefault();
+    const zona = botonZona.dataset.zona;
+    await mostrar("pedir-clase");
+    const campoCiudad = document.getElementById("ciudad");
+    if (campoCiudad) {
+      campoCiudad.value = zona;
+      campoCiudad.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    return;
   }
 
   // Si hiciste clic en un botón del filtro de profesores...

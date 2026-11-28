@@ -76,7 +76,8 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - **Validación en vivo**: los campos vacíos o el WhatsApp inválido se marcan en rojo.
 - Al enviar, aparece un **resumen** con nombre, materia, modalidad, zona y WhatsApp.
 - Botón **Copiar mensaje** para pegar la solicitud en WhatsApp.
-- Etiquetas Open Graph para que el enlace tenga buena vista previa al compartirlo.
+- Etiquetas Open Graph completas (nombre, idioma, imagen 1254×1254 y Twitter)
+  para que el enlace tenga buena vista previa al compartirlo.
 - Estilo azul clásico: hero azul con texto blanco y resaltado amarillo.
 - Menú con pastillas, tarjetas redondeadas y botones con sombra suave.
 - Botón principal blanco dentro del hero para destacar sobre el azul.
@@ -87,7 +88,10 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - El mensaje del formulario solo aparece después de enviar.
 - Cabecera **fija** al bajar y transición suave al cambiar de sección.
 - En celular hay un **menú hamburguesa** con enlace a "Pedir clase"; se cierra al elegir.
-- Zonas donde damos clases en chips pequeños (Piura, Catacaos, Virtual).
+- Zonas donde damos clases en chips pequeños (Piura, Catacaos, Virtual) y al
+  dar clic rellenan el campo "Tu zona" del formulario.
+- Pie con enlaces internos a las 5 vistas.
+- Las secciones se precargan al pasar el mouse por el menú.
 - Respeta la opción "menos animaciones" del sistema.
 
 ## Datos que vendrán después

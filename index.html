@@ -10,11 +10,16 @@
 
   <!-- Vista previa cuando compartes el enlace por WhatsApp o redes -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Conecta Profe">
+  <meta property="og:locale" content="es_PE">
   <meta property="og:url" content="https://icanaquejulio-del.github.io/conecta-profe/">
   <meta property="og:title" content="Conecta Profe | Clases particulares">
   <meta property="og:description" content="Clases virtuales y presenciales. Nosotros te mostramos opciones, tú decides.">
   <meta property="og:image" content="https://icanaquejulio-del.github.io/conecta-profe/img/logo.png">
+  <meta property="og:image:width" content="1254">
+  <meta property="og:image:height" content="1254">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://icanaquejulio-del.github.io/conecta-profe/img/logo.png">
 
   <!-- El icono que aparece en la pestaña del navegador -->
   <link rel="icon" href="img/logo.png" type="image/png">
@@ -105,9 +110,9 @@
       <div class="zonas">
         <p class="zonas-titulo">Zonas donde damos clases</p>
         <div class="chips">
-          <span class="chip">Piura</span>
-          <span class="chip">Catacaos</span>
-          <span class="chip">Virtual</span>
+          <button type="button" class="chip" data-zona="Piura">Piura</button>
+          <button type="button" class="chip" data-zona="Catacaos">Catacaos</button>
+          <button type="button" class="chip" data-zona="Virtual">Virtual</button>
         </div>
         <p class="zonas-nota">¿No ves tu zona? Escríbenos al pedir la clase.</p>
       </div>
@@ -121,6 +126,14 @@
   <!-- ============ PIE ============ -->
   <footer>
     <div class="contenedor">
+      <nav class="enlaces-pie" aria-label="Enlaces del pie">
+        <a href="index.html" data-seccion="inicio">Inicio</a>
+        <a href="materias.html" data-seccion="materias">Materias</a>
+        <a href="modalidades.html" data-seccion="modalidades">Modalidades</a>
+        <a href="profesores.html" data-seccion="profesores">Profesores</a>
+        <a href="#pedir-clase" data-seccion="pedir-clase">Pedir clase</a>
+      </nav>
+
       <!-- El año lo pondrá el JavaScript automáticamente -->
       <p>© <span id="anio"></span> Conecta Profe.</p>
     </div>

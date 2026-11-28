@@ -410,6 +410,7 @@ nav a.activo:hover {
 }
 
 .chip {
+  font-family: inherit;
   background: var(--blanco);
   border: 1px solid #bfdbfe;
   color: var(--azul);
@@ -417,6 +418,13 @@ nav a.activo:hover {
   padding: 7px 16px;
   font-size: 13px;
   font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.chip:hover {
+  background: var(--azul-claro);
+  border-color: var(--azul);
 }
 
 .zonas-nota {
@@ -905,6 +913,27 @@ footer {
   font-size: 14px;
   padding: 18px 0;
   text-align: center;
+}
+
+.enlaces-pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 0 0 10px;
+}
+
+.enlaces-pie a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.enlaces-pie a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--blanco);
 }
 
 /* ===================== TABLET ===================== */
