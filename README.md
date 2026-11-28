@@ -14,7 +14,7 @@ Al dar clic en el menú, **el inicio desaparece** y aparece solo una sección
 
 - **Inicio** → limpia la pantalla y vuelve arriba
 - **Materias** → haz clic en una materia y se abre el formulario con esa materia ya elegida
-- **Modalidades** → virtual, presencial o ambas
+- **Modalidades** → virtual o presencial
 - **Profesores** → ejemplos, cada tarjeta lleva al formulario
 
 "Contacto" ya no existe: para abrir el formulario usa el botón **Pedir clase**
