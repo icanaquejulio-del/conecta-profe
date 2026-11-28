@@ -75,7 +75,8 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - Estilo azul clásico: hero azul con texto blanco y resaltado amarillo.
 - Menú con pastillas, tarjetas redondeadas y botones con sombra suave.
 - Botón principal blanco dentro del hero para destacar sobre el azul.
-- Pasos de "Cómo funciona" en el inicio, también en tarjetas.
+- Pasos de "Cómo funciona" en el inicio, también en tarjetas. El texto habla del
+  flujo futuro: profesores de ejemplo hoy, datos reales después y WhatsApp pendiente.
 - Modalidades y profesores llevan su botón "Pedir clase" al final de cada tarjeta.
 - Modalidades disponibles por ahora: **Virtual** y **Presencial** (sin "Ambas").
 - El mensaje del formulario solo aparece después de enviar.
