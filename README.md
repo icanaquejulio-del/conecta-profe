@@ -63,6 +63,7 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 
 ## Detalles que ya tiene
 
+- Logo ampliado con el nombre "Conecta Profe" y su frase "Clases particulares".
 - Menú con el link activo resaltado.
 - Botones "Pedir clase" en el header, en el inicio y en cada profesor.
 - Botón flotante **↑** para volver arriba al bajar.

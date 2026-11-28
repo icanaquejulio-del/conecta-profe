@@ -65,13 +65,52 @@ body {
   gap: 18px;
 }
 
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
 .logo-imagen {
-  height: 48px;
+  height: 62px;
   width: auto;
-  max-width: 150px;
+  max-width: 62px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
+}
+
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.marca-nombre {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--azul-oscuro);
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+}
+
+.marca-nombre b {
+  color: var(--azul);
+}
+
+.marca-sub {
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.marca:hover .marca-nombre {
+  color: var(--azul);
 }
 
 nav {
@@ -730,7 +769,12 @@ footer {
   }
 
   .logo-imagen {
-    height: 44px;
+    height: 54px;
+    max-width: 54px;
+  }
+
+  .marca-nombre {
+    font-size: 19px;
   }
 
   nav {
@@ -785,8 +829,22 @@ footer {
     gap: 8px;
   }
 
+  .marca {
+    gap: 8px;
+  }
+
   .logo-imagen {
-    height: 40px;
+    height: 46px;
+    max-width: 46px;
+  }
+
+  .marca-nombre {
+    font-size: 17px;
+  }
+
+  .marca-sub {
+    font-size: 9px;
+    letter-spacing: 0.08em;
   }
 
   /* En celular se esconde para que no amontone */
@@ -913,6 +971,19 @@ footer {
 
   .etiqueta-hero {
     font-size: 11px;
+  }
+
+  .logo-imagen {
+    height: 42px;
+    max-width: 42px;
+  }
+
+  .marca-nombre {
+    font-size: 16px;
+  }
+
+  .marca-sub {
+    display: none; /* en pantallas muy estrechas solo el nombre */
   }
 }
 

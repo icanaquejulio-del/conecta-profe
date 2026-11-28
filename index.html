@@ -19,8 +19,15 @@
   <!-- ============ CABECERA ============ -->
   <header class="cabecera">
     <div class="contenedor">
-      <!-- Tu logo: la imagen está en la carpeta img -->
-      <img src="img/logo.png" alt="Logo de Conecta Profe" class="logo-imagen">
+      <!-- Marca: logo + nombre. Al dar clic vuelve al inicio. -->
+      <a href="index.html" data-seccion="inicio" class="marca">
+        <img src="img/logo.png" alt="Logo de Conecta Profe" class="logo-imagen">
+        <span class="marca-texto">
+          <span class="marca-nombre">Conecta <b>Profe</b></span>
+          <span class="marca-sub">Clases particulares</span>
+        </span>
+      </a>
+
       <nav>
         <!-- data-seccion le dice al JavaScript qué archivo debe mostrar -->
         <a href="index.html" data-seccion="inicio" class="activo">Inicio</a>
