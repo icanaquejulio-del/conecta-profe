@@ -50,7 +50,13 @@
         <button class="boton boton-azul completo" type="submit">Enviar solicitud →</button>
       </form>
 
-      <p class="ayuda">Después te escribiremos por WhatsApp para confirmar.</p>
+      <!-- Resumen de lo que elegiste (lo llena el JavaScript al enviar) -->
+      <div id="resumen" class="resumen" hidden>
+        <strong>Tu solicitud</strong>
+        <p id="resumen-texto"></p>
+      </div>
+
+      <p class="ayuda">Cuando esté listo el WhatsApp, te escribiremos para confirmar.</p>
 
       <!-- Aquí el JavaScript escribirá un mensaje -->
       <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>

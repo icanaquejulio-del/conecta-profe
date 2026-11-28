@@ -70,8 +70,8 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - El botón **atrás** del navegador funciona.
 - Materias en tarjetas clicables que rellenan el formulario.
 - Diseño adaptable: 3 columnas en escritorio, 2 en tablet y 1 en celular.
-- Preguntas frecuentes que se despliegan.
 - Formulario con campos obligatorios, contador de letras y mensaje de confirmación.
+- Al enviar, aparece un **resumen** con nombre, materia, modalidad, zona y WhatsApp.
 - Estilo azul clásico: hero azul con texto blanco y resaltado amarillo.
 - Menú con pastillas, tarjetas redondeadas y botones con sombra suave.
 - Botón principal blanco dentro del hero para destacar sobre el azul.
@@ -80,13 +80,15 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - Modalidades y profesores llevan su botón "Pedir clase" al final de cada tarjeta.
 - Modalidades disponibles por ahora: **Virtual** y **Presencial** (sin "Ambas").
 - El mensaje del formulario solo aparece después de enviar.
-- En celular el menú se desliza de lado y todo baja a 1 columna.
+- Cabecera **fija** al bajar y transición suave al cambiar de sección.
+- En celular hay un **menú hamburguesa** con enlace a "Pedir clase"; se cierra al elegir.
+- Zonas donde damos clases en chips pequeños (Piura, Catacaos, Virtual).
 - Respeta la opción "menos animaciones" del sistema.
 
 ## Datos que vendrán después
 
-Los profesores y las materias que se ven ahora son **ejemplos**. Cuando el usuario
-envíe la información real por WhatsApp, se reemplazan por esos datos.
+Los profesores, las materias y las zonas que se ven ahora son **ejemplos**. Cuando
+el usuario envíe la información real por WhatsApp, se reemplazan por esos datos.
 
 Más adelante esa información saldrá de una **base de datos** (PostgreSQL) con una
 API en **FastAPI**. Por ahora la página es solo front end: no envía nada a ningún

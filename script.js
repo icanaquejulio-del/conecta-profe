@@ -28,6 +28,34 @@ btnArriba.addEventListener("click", function () {
 });
 
 
+/* ---------- 1c) Menú hamburguesa (solo se ve en celular) ---------- */
+
+const btnMenu = document.getElementById("btn-menu");
+const menu = document.getElementById("menu");
+
+function cerrarMenu() {
+  if (!menu || !btnMenu) return;
+  menu.classList.remove("abierto");
+  btnMenu.setAttribute("aria-expanded", "false");
+  btnMenu.setAttribute("aria-label", "Abrir menú");
+  btnMenu.textContent = "☰";
+}
+
+if (btnMenu && menu) {
+  btnMenu.addEventListener("click", function () {
+    const abierto = menu.classList.toggle("abierto");
+    btnMenu.setAttribute("aria-expanded", String(abierto));
+    btnMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    btnMenu.textContent = abierto ? "✕" : "☰";
+  });
+}
+
+// Escape cierra el menú si está abierto.
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "Escape") cerrarMenu();
+});
+
+
 /* ---------- 2) Qué archivo corresponde a cada sección ---------- */
 
 const rutas = {
@@ -131,6 +159,11 @@ async function mostrar(clave, guardarHistorial = true) {
 
 document.addEventListener("click", async function (evento) {
 
+  // Si el menú está abierto y haces clic fuera de la cabecera, se cierra.
+  if (menu && menu.classList.contains("abierto") && !evento.target.closest(".cabecera")) {
+    cerrarMenu();
+  }
+
   // Si hiciste clic en una materia del listado...
   const botonMateria = evento.target.closest("[data-materia]");
   if (botonMateria) {
@@ -148,6 +181,7 @@ document.addEventListener("click", async function (evento) {
   if (!elemento) return;
 
   evento.preventDefault(); // evita que el navegador salte solo con el #
+  cerrarMenu();            // en celular el menú se cierra al elegir
   mostrar(elemento.dataset.seccion);
 });
 
@@ -177,6 +211,8 @@ function inicializarFormulario() {
   if (!formulario) return;
 
   const mensaje = document.getElementById("mensaje");
+  const resumen = document.getElementById("resumen");
+  const resumenTexto = document.getElementById("resumen-texto");
   const notas = document.getElementById("notas");
   const contador = document.getElementById("contador");
 
@@ -192,10 +228,23 @@ function inicializarFormulario() {
 
     const nombre = document.getElementById("nombre").value.trim() || "amigo";
     const materia = document.getElementById("materia").value;
+    const modalidad = document.getElementById("modalidad").value;
+    const ciudad = document.getElementById("ciudad").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
 
     mensaje.textContent =
       "¡Gracias, " + nombre + "! Tu solicitud de " + materia + " está lista. " +
       "(Por ahora es una demostración: todavía no se envía a ningún servidor.)";
+
+    if (resumen && resumenTexto) {
+      resumenTexto.textContent =
+        "Nombre: " + nombre +
+        " · Materia: " + materia +
+        " · Modalidad: " + modalidad +
+        " · Zona: " + (ciudad || "Por definir") +
+        " · WhatsApp: " + (telefono || "No indicado");
+      resumen.hidden = false;
+    }
 
     formulario.reset();
     if (contador) contador.textContent = "0/300";

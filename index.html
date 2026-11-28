@@ -28,12 +28,17 @@
         </span>
       </a>
 
-      <nav>
+      <!-- Botón hamburguesa: solo se ve en celular -->
+      <button id="btn-menu" class="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+
+      <nav id="menu">
         <!-- data-seccion le dice al JavaScript qué archivo debe mostrar -->
         <a href="index.html" data-seccion="inicio" class="activo">Inicio</a>
         <a href="materias.html" data-seccion="materias">Materias</a>
         <a href="modalidades.html" data-seccion="modalidades">Modalidades</a>
         <a href="profesores.html" data-seccion="profesores">Profesores</a>
+        <!-- Este enlace solo aparece dentro del menú de celular -->
+        <a href="#pedir-clase" data-seccion="pedir-clase" class="menu-pedir">Pedir clase</a>
       </nav>
 
       <!-- Botón pequeño a la derecha para pedir clase -->
@@ -87,6 +92,17 @@
       </div>
 
       <p class="nota nota-final">La última palabra siempre es tuya.</p>
+
+      <!-- Zonas: las cambiaremos por los datos reales cuando lleguen -->
+      <div class="zonas">
+        <p class="zonas-titulo">Zonas donde damos clases</p>
+        <div class="chips">
+          <span class="chip">Piura</span>
+          <span class="chip">Catacaos</span>
+          <span class="chip">Virtual</span>
+        </div>
+        <p class="zonas-nota">¿No ves tu zona? Escríbenos al pedir la clase.</p>
+      </div>
     </div>
   </section>
   </div><!-- /#inicio -->
