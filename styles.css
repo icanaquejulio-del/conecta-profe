@@ -390,49 +390,6 @@ nav a.activo:hover {
   font-weight: 700;
 }
 
-/* Zonas donde damos clases */
-.zonas {
-  margin: 38px auto 0;
-  text-align: center;
-}
-
-.zonas-titulo {
-  color: var(--azul-oscuro);
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.chip {
-  font-family: inherit;
-  background: var(--blanco);
-  border: 1px solid #bfdbfe;
-  color: var(--azul);
-  border-radius: 999px;
-  padding: 7px 16px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-}
-
-.chip:hover {
-  background: var(--azul-claro);
-  border-color: var(--azul);
-}
-
-.zonas-nota {
-  margin-top: 12px;
-  color: var(--gris);
-  font-size: 13px;
-}
-
 .ayuda {
   max-width: 640px;
   margin: 14px auto 0;

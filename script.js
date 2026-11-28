@@ -217,20 +217,6 @@ document.addEventListener("click", async function (evento) {
     cerrarMenu();
   }
 
-  // Si hiciste clic en una zona: abre el formulario y rellena el campo.
-  const botonZona = evento.target.closest("[data-zona]");
-  if (botonZona) {
-    evento.preventDefault();
-    const zona = botonZona.dataset.zona;
-    await mostrar("pedir-clase");
-    const campoCiudad = document.getElementById("ciudad");
-    if (campoCiudad) {
-      campoCiudad.value = zona;
-      campoCiudad.dispatchEvent(new Event("input", { bubbles: true }));
-    }
-    return;
-  }
-
   // Si hiciste clic en un botón del filtro de profesores...
   const botonFiltro = evento.target.closest("[data-filtro]");
   if (botonFiltro) {

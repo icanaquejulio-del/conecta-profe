@@ -88,16 +88,14 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - El mensaje del formulario solo aparece después de enviar.
 - Cabecera **fija** al bajar y transición suave al cambiar de sección.
 - En celular hay un **menú hamburguesa** con enlace a "Pedir clase"; se cierra al elegir.
-- Zonas donde damos clases en chips pequeños (Piura, Catacaos, Virtual) y al
-  dar clic rellenan el campo "Tu zona" del formulario.
 - Pie con enlaces internos a las 5 vistas.
 - Las secciones se precargan al pasar el mouse por el menú.
 - Respeta la opción "menos animaciones" del sistema.
 
 ## Datos que vendrán después
 
-Los profesores, las materias y las zonas que se ven ahora son **ejemplos**. Cuando
-el usuario envíe la información real por WhatsApp, se reemplazan por esos datos.
+Los profesores y las materias que se ven ahora son **ejemplos**. Cuando el usuario
+envíe la información real por WhatsApp, se reemplazan por esos datos.
 
 Más adelante esa información saldrá de una **base de datos** (PostgreSQL) con una
 API en **FastAPI**. Por ahora la página es solo front end: no envía nada a ningún
