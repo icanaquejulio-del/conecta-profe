@@ -702,7 +702,7 @@ nav a.activo:hover {
 .materias-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
   max-width: 900px;
   margin: 0 auto;
 }
@@ -714,11 +714,11 @@ nav a.activo:hover {
   background: var(--blanco);
   border: 1px solid var(--borde);
   border-radius: 16px;
-  padding: 22px;
+  padding: 18px;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
   transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
@@ -741,7 +741,7 @@ nav a.activo:hover {
   justify-content: center;
   font-size: 13px;
   font-weight: 800;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .materia-card strong {
@@ -757,10 +757,19 @@ nav a.activo:hover {
 
 .materia-ir {
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 7px;
   color: var(--azul);
   font-size: 13px;
   font-weight: 700;
+}
+
+/* Materias: un poco más compacta, sin quitarle contenido */
+#materias {
+  padding: 28px 0;
+}
+
+#materias .nota {
+  margin-bottom: 14px;
 }
 
 /* ===================== FORMULARIO ===================== */
@@ -1233,12 +1242,20 @@ footer {
   .tarjetas,
   .materias-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
+  }
+
+  #materias {
+    padding: 24px 0;
   }
 
   .tarjeta,
   .materia-card {
     padding: 18px;
+  }
+
+  .materia-card {
+    padding: 16px;
   }
 
   .materia-desc {
