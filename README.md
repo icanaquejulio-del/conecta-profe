@@ -93,7 +93,8 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - Cabecera **fija** al bajar; al abrir una sección se muestra desde arriba,
   sin animación que opaque el texto.
 - Acabado visual más prolijo: títulos con peso 800, gris más legible,
-  sombras suaves en dos capas y pie con borde azul.
+  sombras suaves en dos capas, etiqueta pequeña antes de cada título
+  (`kicker`) y pie con marca y borde azul.
 - En celular hay un **menú lateral azul** que entra desde la derecha con fondo
   oscuro, 5 enlaces (incluido "Pedir clase"), botón ✕ y cierre al tocar fuera.
   El scroll se bloquea mientras está abierto y las rayas se cruzan al abrir.
