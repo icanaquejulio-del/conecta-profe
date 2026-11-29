@@ -89,8 +89,9 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
   cada una con una lista corta de "Qué incluye".
 - El mensaje del formulario solo aparece después de enviar.
 - Cabecera **fija** al bajar y transición suave al cambiar de sección.
-- En celular hay un **menú hamburguesa** con enlace a "Pedir clase"; sus rayas se
-  cruzan al abrir y se cierra al elegir una opción.
+- En celular hay un **menú lateral azul** que entra desde la derecha con fondo
+  oscuro, 5 enlaces (incluido "Pedir clase"), botón ✕ y cierre al tocar fuera.
+  El scroll se bloquea mientras está abierto y las rayas se cruzan al abrir.
 - Pie con enlaces internos a las 5 vistas.
 - Las secciones se precargan al pasar el mouse por el menú.
 - Respeta la opción "menos animaciones" del sistema.

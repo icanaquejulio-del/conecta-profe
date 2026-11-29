@@ -28,31 +28,61 @@ btnArriba.addEventListener("click", function () {
 });
 
 
-/* ---------- 1c) Menú hamburguesa (solo se ve en celular) ---------- */
+/* ---------- 1c) Menú lateral (solo se ve en celular) ---------- */
 
 const btnMenu = document.getElementById("btn-menu");
+const btnCerrar = document.getElementById("btn-cerrar");
+const fondoMenu = document.getElementById("fondo-menu");
 const menu = document.getElementById("menu");
 
-function cerrarMenu() {
+function cerrarMenu(devolverFoco) {
   if (!menu || !btnMenu) return;
+  const estabaAbierto = menu.classList.contains("abierto");
+
   menu.classList.remove("abierto");
   btnMenu.classList.remove("abierto");
+  document.body.classList.remove("menu-abierto");
   btnMenu.setAttribute("aria-expanded", "false");
   btnMenu.setAttribute("aria-label", "Abrir menú");
+
+  if (estabaAbierto && devolverFoco) btnMenu.focus();
 }
 
 if (btnMenu && menu) {
   btnMenu.addEventListener("click", function () {
-    const abierto = menu.classList.toggle("abierto");
+    const abierto = !menu.classList.contains("abierto");
+
+    menu.classList.toggle("abierto", abierto);
     btnMenu.classList.toggle("abierto", abierto);
+    document.body.classList.toggle("menu-abierto", abierto);
     btnMenu.setAttribute("aria-expanded", String(abierto));
     btnMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+
+    if (abierto && btnCerrar) btnCerrar.focus();
   });
 }
 
-// Escape cierra el menú si está abierto.
+// Botón ✕ y fondo oscuro: cierran el panel y devuelven el foco.
+if (btnCerrar) {
+  btnCerrar.addEventListener("click", function () {
+    cerrarMenu(true);
+  });
+}
+
+if (fondoMenu) {
+  fondoMenu.addEventListener("click", function () {
+    cerrarMenu(true);
+  });
+}
+
+// Escape cierra el menú y devuelve el foco al botón hamburguesa.
 document.addEventListener("keydown", function (evento) {
-  if (evento.key === "Escape") cerrarMenu();
+  if (evento.key === "Escape") cerrarMenu(true);
+});
+
+// Si hacemos la ventana más grande, el panel ya no debe quedar abierto.
+window.addEventListener("resize", function () {
+  if (window.innerWidth > 640) cerrarMenu();
 });
 
 
