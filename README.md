@@ -69,25 +69,28 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - Botón flotante **↑** para volver arriba al bajar.
 - El botón **atrás** del navegador funciona.
 - Materias en tarjetas clicables que rellenan el formulario.
-- Profesores con **etiquetas Virtual / Presencial** y filtro por materia.
+- Profesores con **etiquetas Virtual / Presencial** y filtro por materia
+  (Todos, Matemáticas, Física, Inglés, Programación y Química).
 - Al elegir una materia, queda marcada en el filtro de Profesores.
 - Diseño adaptable: 3 columnas en escritorio, 2 en tablet y 1 en celular.
 - Formulario con campos obligatorios, contador de letras y mensaje de confirmación.
 - **Validación en vivo**: los campos vacíos o el WhatsApp inválido se marcan en rojo.
 - Al enviar, aparece un **resumen** con nombre, materia, modalidad, zona y WhatsApp.
 - Botón **Copiar mensaje** para pegar la solicitud en WhatsApp.
-- Etiquetas Open Graph completas (nombre, idioma, imagen 1254×1254 y Twitter)
-  para que el enlace tenga buena vista previa al compartirlo.
+- Etiquetas Open Graph y Twitter completas (nombre, idioma, imagen 1254×1254
+  con texto alternativo) y enlace canónico para la vista previa al compartir.
 - Estilo azul clásico: hero azul con texto blanco y resaltado amarillo.
 - Menú con pastillas, tarjetas redondeadas y botones con sombra suave.
 - Botón principal blanco dentro del hero para destacar sobre el azul.
 - Pasos de "Cómo funciona" en el inicio, también en tarjetas. El texto habla del
   flujo futuro: profesores de ejemplo hoy, datos reales después y WhatsApp pendiente.
 - Modalidades y profesores llevan su botón "Pedir clase" al final de cada tarjeta.
-- Modalidades disponibles por ahora: **Virtual** y **Presencial** (sin "Ambas").
+- Modalidades disponibles por ahora: **Virtual** y **Presencial** (sin "Ambas"),
+  cada una con una lista corta de "Qué incluye".
 - El mensaje del formulario solo aparece después de enviar.
 - Cabecera **fija** al bajar y transición suave al cambiar de sección.
-- En celular hay un **menú hamburguesa** con enlace a "Pedir clase"; se cierra al elegir.
+- En celular hay un **menú hamburguesa** con enlace a "Pedir clase"; sus rayas se
+  cruzan al abrir y se cierra al elegir una opción.
 - Pie con enlaces internos a las 5 vistas.
 - Las secciones se precargan al pasar el mouse por el menú.
 - Respeta la opción "menos animaciones" del sistema.

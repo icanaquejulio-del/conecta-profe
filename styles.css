@@ -166,21 +166,42 @@ nav a.activo:hover {
 /* Botón hamburguesa: solo se ve en celular */
 .btn-menu {
   display: none;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 4px;
   width: 42px;
   height: 42px;
+  padding: 0;
   border: 1px solid var(--borde);
   border-radius: 10px;
   background: var(--blanco);
-  color: var(--azul);
-  font-size: 20px;
-  line-height: 1;
   cursor: pointer;
 }
 
 .btn-menu:hover {
   background: var(--azul-claro);
+}
+
+.btn-menu .raya {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--azul);
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-menu.abierto .raya:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.btn-menu.abierto .raya:nth-child(2) {
+  opacity: 0;
+}
+
+.btn-menu.abierto .raya:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 /* Enlace extra que solo aparece en el menú de celular */
@@ -507,6 +528,27 @@ nav a.activo:hover {
 .tarjeta p {
   color: var(--gris);
   font-size: 15px;
+}
+
+.tarjeta .tarjeta-subtitulo {
+  margin-top: 14px;
+  color: var(--azul-oscuro);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lista-incluye {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--gris);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.lista-incluye li::marker {
+  color: var(--azul);
 }
 
 .icono {

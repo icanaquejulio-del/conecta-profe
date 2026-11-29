@@ -36,17 +36,17 @@ const menu = document.getElementById("menu");
 function cerrarMenu() {
   if (!menu || !btnMenu) return;
   menu.classList.remove("abierto");
+  btnMenu.classList.remove("abierto");
   btnMenu.setAttribute("aria-expanded", "false");
   btnMenu.setAttribute("aria-label", "Abrir menú");
-  btnMenu.textContent = "☰";
 }
 
 if (btnMenu && menu) {
   btnMenu.addEventListener("click", function () {
     const abierto = menu.classList.toggle("abierto");
+    btnMenu.classList.toggle("abierto", abierto);
     btnMenu.setAttribute("aria-expanded", String(abierto));
     btnMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
-    btnMenu.textContent = abierto ? "✕" : "☰";
   });
 }
 
@@ -108,7 +108,9 @@ function aplicarFiltro(materia) {
   });
 
   botones.forEach(function (boton) {
-    boton.classList.toggle("activo", boton.dataset.filtro === materiaFiltro);
+    const activo = boton.dataset.filtro === materiaFiltro;
+    boton.classList.toggle("activo", activo);
+    boton.setAttribute("aria-pressed", String(activo));
   });
 
   const vacio = document.getElementById("filtro-vacio");
