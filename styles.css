@@ -1132,6 +1132,11 @@ footer {
     overflow: hidden;
   }
 
+  /* El botón ↑ no debe aparecer por encima del fondo oscuro */
+  body.menu-abierto .btn-arriba {
+    visibility: hidden;
+  }
+
   .cabecera nav a.menu-pedir {
     display: flex;
     justify-content: center;
