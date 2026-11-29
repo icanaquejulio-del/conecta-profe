@@ -39,6 +39,7 @@ textarea {
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable; /* evita que la página salte al abrir el menú */
 }
 
 body {
@@ -60,6 +61,10 @@ body {
 :focus-visible {
   outline: 3px solid rgba(37, 99, 235, 0.45);
   outline-offset: 2px;
+}
+
+h1, h2, h3 {
+  text-wrap: balance; /* títulos más parejos, sin una palabra sola abajo */
 }
 
 /* ===================== CABECERA ===================== */
@@ -1051,6 +1056,23 @@ footer {
   /* En celular: marca a la izquierda y botón hamburguesa a la derecha */
   .btn-menu {
     display: inline-flex;
+  }
+
+  /* Botones más fáciles de tocar con el dedo */
+  .btn-menu,
+  .btn-cerrar,
+  .filtro,
+  .btn-copiar,
+  .enlaces-pie a {
+    min-height: 44px;
+  }
+
+  .filtro,
+  .btn-copiar,
+  .enlaces-pie a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   /* El menú entra desde la derecha como un panel */

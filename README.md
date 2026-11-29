@@ -96,6 +96,8 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
   El scroll se bloquea mientras está abierto y las rayas se cruzan al abrir.
 - Pie con enlaces internos a las 5 vistas.
 - Las secciones se precargan al pasar el mouse por el menú.
+- Botones táctiles de al menos 44 px en celular, títulos equilibrados
+  (`text-wrap: balance`) y sin salto de scroll al abrir el menú.
 - Respeta la opción "menos animaciones" del sistema.
 
 ## Datos que vendrán después
