@@ -393,12 +393,6 @@ nav a.activo:hover {
 .seccion {
   padding: 68px 0;
   scroll-margin-top: 78px; /* para que el menú no tape el título */
-  animation: aparecer 0.25s ease;
-}
-
-@keyframes aparecer {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* Fondo gris claro para que las tarjetas blancas se vean separadas */
