@@ -90,7 +90,10 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - Modalidades disponibles por ahora: **Virtual** y **Presencial** (sin "Ambas"),
   cada una con una lista corta de "Qué incluye".
 - El mensaje del formulario solo aparece después de enviar.
-- Cabecera **fija** al bajar y transición suave al cambiar de sección.
+- Cabecera **fija** al bajar; al abrir una sección se muestra desde arriba,
+  sin animación que opaque el texto.
+- Acabado visual más prolijo: títulos con peso 800, gris más legible,
+  sombras suaves en dos capas y pie con borde azul.
 - En celular hay un **menú lateral azul** que entra desde la derecha con fondo
   oscuro, 5 enlaces (incluido "Pedir clase"), botón ✕ y cierre al tocar fuera.
   El scroll se bloquea mientras está abierto y las rayas se cruzan al abrir.
