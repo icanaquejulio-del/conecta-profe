@@ -79,6 +79,8 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - Botón **Copiar mensaje** para pegar la solicitud en WhatsApp.
 - Etiquetas Open Graph y Twitter completas (nombre, idioma, imagen 1254×1254
   con texto alternativo) y enlace canónico para la vista previa al compartir.
+- Tipografía **Inter** (variable 400–800) guardada en `fonts/`, con su licencia
+  OFL. No depende de Google Fonts en cada visita.
 - Estilo azul clásico: hero azul con texto blanco y resaltado amarillo.
 - Menú con pastillas, tarjetas redondeadas y botones con sombra suave.
 - Botón principal blanco dentro del hero para destacar sobre el azul.

@@ -15,10 +15,26 @@
   --verde-claro: #d1fae5;
 }
 
+/* Inter: tipografía variable (400 a 800). Archivo local, sin depender de Google. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 html {
@@ -26,7 +42,7 @@ html {
 }
 
 body {
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   color: var(--texto);
   background: var(--fondo);
   line-height: 1.6;
