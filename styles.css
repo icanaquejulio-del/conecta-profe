@@ -244,7 +244,7 @@ nav a.activo:hover {
     radial-gradient(circle at 85% 75%, rgba(255,255,255,0.10), transparent 34%),
     linear-gradient(135deg, var(--azul), var(--azul-oscuro));
   color: var(--blanco);
-  padding: 68px 0;
+  padding: 56px 0;
   text-align: center;
   overflow: hidden;
 }
@@ -391,7 +391,7 @@ nav a.activo:hover {
 }
 
 .seccion {
-  padding: 68px 0;
+  padding: 44px 0;
   scroll-margin-top: 78px; /* para que el menú no tape el título */
 }
 
@@ -405,7 +405,7 @@ nav a.activo:hover {
 .seccion h2 {
   font-size: 30px;
   text-align: center;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 /* Rayita azul debajo de los títulos */
@@ -416,13 +416,13 @@ nav a.activo:hover {
   height: 4px;
   background: var(--azul);
   border-radius: 999px;
-  margin: 12px auto 0;
+  margin: 9px auto 0;
 }
 
 .nota {
   color: var(--gris);
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 22px;
   font-size: 15px;
 }
 
@@ -982,7 +982,7 @@ footer {
   }
 
   .hero {
-    padding: 56px 0;
+    padding: 48px 0;
   }
 
   .hero h1 {
@@ -1186,7 +1186,7 @@ footer {
   }
 
   .hero {
-    padding: 48px 0;
+    padding: 40px 0;
   }
 
   .etiqueta-hero {
@@ -1212,7 +1212,7 @@ footer {
   }
 
   .seccion {
-    padding: 52px 0;
+    padding: 36px 0;
   }
 
   .seccion h2 {
