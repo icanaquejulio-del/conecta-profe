@@ -172,6 +172,11 @@ document.addEventListener("mouseover", function (evento) {
 
 /* ---------- 4) Mostrar una sección ---------- */
 
+// Vuelve al principio sin animación: al cambiar de sección queremos verla entera.
+function irAlComienzo() {
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
 async function mostrar(clave, guardarHistorial = true) {
   if (!(clave in rutas)) return;
 
@@ -187,7 +192,7 @@ async function mostrar(clave, guardarHistorial = true) {
   if (clave === "inicio") {
     contenido.innerHTML = "";
     if (guardarHistorial) history.pushState(null, "", "#inicio");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    irAlComienzo();
     return;
   }
 
@@ -230,7 +235,8 @@ async function mostrar(clave, guardarHistorial = true) {
       titulo.focus({ preventScroll: true });
     }
 
-    contenido.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Siempre empezar por arriba: así el título no queda tapado ni a mitad de página.
+    irAlComienzo();
   } catch (error) {
     contenido.innerHTML =
       '<p class="nota">No se pudo cargar esta sección. ' +
