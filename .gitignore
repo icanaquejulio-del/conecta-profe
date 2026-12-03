@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Entorno y base de datos local
+.env
+*.db
+*.sqlite3
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

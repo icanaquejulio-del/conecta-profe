@@ -334,6 +334,10 @@ if (claveDelLink && rutas[claveDelLink]) {
 
 /* ---------- 8) Formulario (se crea al mostrar Pedir clase) ---------- */
 
+// Dirección del backend. En local usa 127.0.0.1:8000.
+// Para producción, define window.CONECTA_PROFE_API antes de cargar script.js.
+const API_BASE = window.CONECTA_PROFE_API || "http://127.0.0.1:8000";
+
 function inicializarFormulario() {
   const formulario = document.getElementById("formulario");
   if (!formulario) return;
@@ -434,7 +438,7 @@ function inicializarFormulario() {
     return !aviso;
   }
 
-  formulario.addEventListener("submit", function (evento) {
+  formulario.addEventListener("submit", async function (evento) {
     evento.preventDefault(); // no recargar la página
 
     const nombreInput = document.getElementById("nombre");
@@ -453,38 +457,92 @@ function inicializarFormulario() {
       return;
     }
 
-    const nombre = nombreInput.value.trim();
-    const materia = document.getElementById("materia").value;
-    const modalidad = document.getElementById("modalidad").value;
-    const profesor = document.getElementById("profesor").value;
-    const ciudad = ciudadInput.value.trim();
-    const telefono = telefonoInput.value.trim().replace(/\s/g, "");
+    const datos = {
+      nombre: nombreInput.value.trim(),
+      materia: document.getElementById("materia").value,
+      modalidad: document.getElementById("modalidad").value,
+      profesor: document.getElementById("profesor").value || null,
+      ciudad: ciudadInput.value.trim(),
+      telefono: telefonoInput.value.trim().replace(/\s/g, ""),
+      notas: document.getElementById("notas").value.trim() || null
+    };
 
-    mensaje.textContent =
-      "¡Gracias, " + nombre + "! Tu solicitud de " + materia + " está lista. " +
-      "Por ahora puedes copiar el mensaje; cuando conectemos el sistema, se enviará automáticamente.";
-
-    if (resumen && resumenTexto) {
-      resumenTexto.textContent =
-        "Nombre: " + nombre +
-        " · Materia: " + materia +
-        " · Modalidad: " + modalidad +
-        " · Profesor: " + (profesor || "Sin preferencia") +
-        " · Zona: " + ciudad +
-        " · WhatsApp: " + telefono;
-      resumen.hidden = false;
+    const botonEnviar = formulario.querySelector('button[type="submit"]');
+    const textoOriginal = botonEnviar ? botonEnviar.textContent : "";
+    if (botonEnviar) {
+      botonEnviar.disabled = true;
+      botonEnviar.textContent = "Enviando...";
     }
+    if (mensaje) mensaje.textContent = "Enviando tu solicitud...";
 
-    formulario.reset();
-    campos.forEach(function (campo) {
-      const input = document.getElementById(campo.id);
-      const error = document.getElementById(campo.error);
-      if (input) {
-        input.classList.remove("invalido");
-        input.removeAttribute("aria-invalid");
+    try {
+      const respuesta = await fetch(API_BASE + "/api/solicitudes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos)
+      });
+
+      if (!respuesta.ok) {
+        let detalle = "No se pudo guardar la solicitud.";
+        try {
+          const error = await respuesta.json();
+          if (typeof error.detail === "string") detalle = error.detail;
+        } catch (e) {
+          // Si no viene JSON, usamos el mensaje por defecto.
+        }
+        throw new Error(detalle);
       }
-      if (error) error.textContent = "";
-    });
-    if (contador) contador.textContent = "0/300";
+
+      const guardada = await respuesta.json();
+
+      mensaje.textContent =
+        "¡Gracias, " + datos.nombre + "! Tu solicitud de " + datos.materia +
+        " quedó registrada. Pronto te contactaremos.";
+
+      if (resumen && resumenTexto) {
+        resumenTexto.textContent =
+          "Solicitud #" + guardada.id +
+          " · Nombre: " + guardada.nombre +
+          " · Materia: " + guardada.materia +
+          " · Modalidad: " + guardada.modalidad +
+          " · Profesor: " + (guardada.profesor || "Sin preferencia") +
+          " · Zona: " + guardada.ciudad +
+          " · WhatsApp: " + guardada.telefono;
+        resumen.hidden = false;
+      }
+
+      formulario.reset();
+      campos.forEach(function (campo) {
+        const input = document.getElementById(campo.id);
+        const error = document.getElementById(campo.error);
+        if (input) {
+          input.classList.remove("invalido");
+          input.removeAttribute("aria-invalid");
+        }
+        if (error) error.textContent = "";
+      });
+      if (contador) contador.textContent = "0/300";
+    } catch (error) {
+      mensaje.textContent =
+        "No se pudo enviar ahora. Verifica que el backend esté encendido e inténtalo otra vez. " +
+        "Mientras tanto, puedes copiar tu mensaje.";
+
+      if (resumen && resumenTexto) {
+        resumenTexto.textContent =
+          "Nombre: " + datos.nombre +
+          " · Materia: " + datos.materia +
+          " · Modalidad: " + datos.modalidad +
+          " · Profesor: " + (datos.profesor || "Sin preferencia") +
+          " · Zona: " + datos.ciudad +
+          " · WhatsApp: " + datos.telefono;
+        resumen.hidden = false;
+      }
+      console.error(error);
+    } finally {
+      if (botonEnviar) {
+        botonEnviar.disabled = false;
+        botonEnviar.textContent = textoOriginal;
+      }
+    }
   });
 }
