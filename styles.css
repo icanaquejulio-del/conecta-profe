@@ -63,6 +63,31 @@ body {
   outline-offset: 2px;
 }
 
+/* Enlace para saltar la cabecera: solo se ve al usar el teclado */
+.saltar-contenido {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 100;
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  padding: 10px 16px;
+  border-radius: 0 0 8px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s;
+}
+
+.saltar-contenido:focus {
+  top: 0;
+}
+
+/* El foco llega al contenido, sin dibujar un recuadro alrededor de toda la página */
+main:focus {
+  outline: none;
+}
+
 h1, h2, h3 {
   text-wrap: balance; /* títulos más parejos, sin una palabra sola abajo */
   letter-spacing: -0.02em;
@@ -395,6 +420,13 @@ nav a.activo:hover {
 /* El inicio desaparece cuando se abre otra sección */
 #inicio.oculto {
   display: none;
+}
+
+/* El contenido principal empuja el pie hacia abajo */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 /* La sección cargada crece hasta el pie, sin dejar franja vacía */
@@ -1083,42 +1115,20 @@ footer {
   }
 }
 
-/* ===================== CELULAR ===================== */
+/* ===================== MENÚ EN TABLET Y CELULAR ===================== */
 
-@media (max-width: 640px) {
-  .contenedor {
-    padding: 0 16px;
-  }
-
+/* Hasta 768px el menú se abre con el botón hamburguesa:
+   así la cabecera no se parte en dos filas. */
+@media (max-width: 768px) {
   .cabecera .contenedor {
     justify-content: space-between;
     gap: 8px;
   }
 
-  .marca {
-    gap: 8px;
-  }
-
-  .logo-imagen {
-    height: 46px;
-    max-width: 46px;
-  }
-
-  .marca-nombre {
-    font-size: 17px;
-  }
-
-  .marca-sub {
-    font-size: 9px;
-    letter-spacing: 0.08em;
-  }
-
-  /* En celular se esconde para que no amontone */
   .boton-header {
     display: none;
   }
 
-  /* En celular: marca a la izquierda y botón hamburguesa a la derecha */
   .btn-menu {
     display: inline-flex;
   }
@@ -1254,6 +1264,32 @@ footer {
   .cabecera nav a.menu-pedir.activo {
     background: #eff6ff;
     color: var(--azul-oscuro);
+  }
+}
+
+/* ===================== CELULAR ===================== */
+
+@media (max-width: 640px) {
+  .contenedor {
+    padding: 0 16px;
+  }
+
+  .marca {
+    gap: 8px;
+  }
+
+  .logo-imagen {
+    height: 46px;
+    max-width: 46px;
+  }
+
+  .marca-nombre {
+    font-size: 17px;
+  }
+
+  .marca-sub {
+    font-size: 9px;
+    letter-spacing: 0.08em;
   }
 
   .hero {

@@ -33,6 +33,9 @@
 </head>
 <body>
 
+  <!-- Enlace de accesibilidad: aparece al navegar con Tab -->
+  <a class="saltar-contenido" href="#principal">Saltar al contenido</a>
+
   <!-- ============ CABECERA ============ -->
   <header class="cabecera">
     <div class="contenedor">
@@ -75,6 +78,9 @@
     <!-- Fondo oscuro: va dentro de la cabecera para quedar detrás del panel -->
     <div id="fondo-menu" class="fondo-menu" aria-hidden="true"></div>
   </header>
+
+  <!-- ============ CONTENIDO PRINCIPAL ============ -->
+  <main id="principal" tabindex="-1">
 
   <!-- ============ INICIO (se esconde al abrir otra sección) ============ -->
   <div id="inicio">
@@ -129,7 +135,9 @@
   </div><!-- /#inicio -->
 
   <!-- Aquí aparece UNA sección a la vez, al dar clic en el menú -->
-  <main id="contenido"></main>
+  <div id="contenido"></div>
+
+  </main><!-- /#principal -->
 
   <!-- ============ PIE ============ -->
   <footer>

@@ -22,8 +22,8 @@ del header (o los botones del inicio y de cada profesor).
 
 ## Cómo abrirla
 
-Las secciones están en archivos separados, así que hay que usar un servidorcito
-local (Python ya está instalado). Yo lo dejé encendido, pero si lo apagas:
+Las secciones están en archivos separados, así que hay que abrir la página con
+un servidor local (Python ya está instalado). Si el servidor está apagado:
 
 1. Abre PowerShell en esta carpeta.
 2. Escribe:
@@ -44,17 +44,20 @@ Para apagarlo: **Ctrl + C** en PowerShell.
 
 ```text
 pagina-clases/
-├── index.html            → cabecera, inicio y pie (siempre visible)
-├── styles.css            → colores, diseño y versión celular
+├── index.html            → header, main y footer (siempre visibles)
+├── styles.css            → colores, diseño y versión adaptable
 ├── script.js             → decide qué sección mostrar
 ├── materias.html         → sección del menú
 ├── modalidades.html      → sección del menú
 ├── profesores.html       → sección del menú
-├── pedir-clase.html      → el formulario (sin link en el menú)
+├── pedir-clase.html      → el formulario
 ├── README.md             → esta guía
+├── fonts/
+│   ├── inter-latin.woff2 → tipografía local
+│   └── OFL.txt           → licencia de Inter
 └── img/
-    ├── logo.png
-    └── favicon.jpeg
+    ├── logo.png          → logo y favicon
+    └── favicon.jpeg      → ícono alternativo
 ```
 
 Cada link del menú tiene `data-seccion="..."`. El JavaScript lee ese dato,
@@ -95,12 +98,17 @@ Las secciones ya vistas se guardan en memoria (`cache`) para no volver a leerlas
 - Acabado visual más prolijo: títulos con peso 800, gris más legible,
   sombras suaves en dos capas, etiqueta pequeña antes de cada título
   (`kicker`) y pie con marca y borde azul.
-- En celular hay un **menú lateral azul** que entra desde la derecha con fondo
-  oscuro, 5 enlaces (incluido "Pedir clase"), botón ✕ y cierre al tocar fuera.
-  El scroll se bloquea mientras está abierto y las rayas se cruzan al abrir.
+- En tablet y celular hay un **menú lateral azul** que entra desde la derecha
+  con fondo oscuro, 5 enlaces (incluido "Pedir clase"), botón ✕ y cierre al
+  tocar fuera. El scroll se bloquea mientras está abierto y las rayas se
+  cruzan al abrir. La cabecera nunca se parte en dos filas.
+- HTML semántico: `header`, `main` y `footer`; el pie se queda abajo aunque
+  la sección sea corta.
+- Enlace **Saltar al contenido**: aparece al navegar con Tab y lleva directo
+  al contenido principal.
 - Pie con enlaces internos a las 5 vistas.
 - Las secciones se precargan al pasar el mouse por el menú.
-- Botones táctiles de al menos 44 px en celular, títulos equilibrados
+- Botones táctiles de al menos 44 px en tablet y celular, títulos equilibrados
   (`text-wrap: balance`) y sin salto de scroll al abrir el menú.
 - Respeta la opción "menos animaciones" del sistema.
 

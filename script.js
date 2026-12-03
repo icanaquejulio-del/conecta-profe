@@ -82,7 +82,7 @@ document.addEventListener("keydown", function (evento) {
 
 // Si hacemos la ventana más grande, el panel ya no debe quedar abierto.
 window.addEventListener("resize", function () {
-  if (window.innerWidth > 640) cerrarMenu();
+  if (window.innerWidth > 768) cerrarMenu();
 });
 
 
