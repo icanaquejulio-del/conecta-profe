@@ -1,9 +1,11 @@
   <!-- ============ PROFESORES (DE EJEMPLO) ============ -->
   <section id="profesores" class="seccion seccion-clara">
     <div class="contenedor">
-      <span class="kicker">Profesores</span>
-      <h2>Conoce a algunos profesores</h2>
-      <p class="nota">Son ejemplos. Después los cambiaremos por tus profesores reales.</p>
+      <header class="seccion-cabecera">
+        <span class="kicker">Profesores</span>
+        <h2>Conoce a algunos profesores</h2>
+        <p class="nota">Son ejemplos. Después los cambiaremos por tus profesores reales.</p>
+      </header>
 
       <!-- Filtro por materia -->
       <div class="filtros" role="group" aria-label="Filtrar profesores por materia">
@@ -19,43 +21,71 @@
         Todavía no hay profesores de esa materia. Escríbenos al pedir la clase.
       </p>
 
-      <div class="tarjetas">
+      <div class="tarjetas tarjetas-profesores">
 
         <article class="tarjeta profesor" data-materias="Matemáticas Física">
-          <!-- Iniciales dentro del círculo: se ve más limpio que un emoji -->
-          <p class="foto">AG</p>
-          <h3>Ana García</h3>
-          <p class="detalle">Matemáticas y Física</p>
-          <p>Virtual · Miraflores</p>
+          <div class="profesor-cabecera">
+            <!-- Iniciales dentro del círculo: se ve más limpio que un emoji -->
+            <p class="foto">AG</p>
+            <div class="profesor-identidad">
+              <h3>Ana García</h3>
+              <p class="detalle">Matemáticas y Física</p>
+            </div>
+          </div>
+          <p class="profesor-desc">Refuerzo escolar y preparación de exámenes con ejercicios guiados.</p>
           <div class="etiquetas">
             <span class="etiqueta-modalidad virtual">Virtual</span>
-            <span class="etiqueta-verde">Disponible</span>
+            <span class="etiqueta-ejemplo">Ejemplo</span>
           </div>
-          <a href="pedir-clase.html" data-seccion="pedir-clase" class="enlace-profe">Pedir clase →</a>
+          <a href="pedir-clase.html" data-seccion="pedir-clase" data-profesor="Ana García" data-profe-materia="Matemáticas" data-modalidad="Virtual" class="enlace-profe">Elegir profesor →</a>
         </article>
 
         <article class="tarjeta profesor" data-materias="Matemáticas">
-          <p class="foto">LP</p>
-          <h3>Luis Pérez</h3>
-          <p class="detalle">Matemáticas</p>
-          <p>Presencial · San Isidro</p>
+          <div class="profesor-cabecera">
+            <p class="foto">LP</p>
+            <div class="profesor-identidad">
+              <h3>Luis Pérez</h3>
+              <p class="detalle">Matemáticas</p>
+            </div>
+          </div>
+          <p class="profesor-desc">Clases presenciales con práctica guiada y acompañamiento constante.</p>
           <div class="etiquetas">
             <span class="etiqueta-modalidad presencial">Presencial</span>
-            <span class="etiqueta-verde">Disponible</span>
+            <span class="etiqueta-ejemplo">Ejemplo</span>
           </div>
-          <a href="pedir-clase.html" data-seccion="pedir-clase" class="enlace-profe">Pedir clase →</a>
+          <a href="pedir-clase.html" data-seccion="pedir-clase" data-profesor="Luis Pérez" data-profe-materia="Matemáticas" data-modalidad="Presencial" class="enlace-profe">Elegir profesor →</a>
         </article>
 
         <article class="tarjeta profesor" data-materias="Inglés Programación">
-          <p class="foto">MR</p>
-          <h3>Marta Ruiz</h3>
-          <p class="detalle">Inglés y Programación</p>
-          <p>Virtual · Desde donde estés</p>
+          <div class="profesor-cabecera">
+            <p class="foto">MR</p>
+            <div class="profesor-identidad">
+              <h3>Marta Ruiz</h3>
+              <p class="detalle">Inglés y Programación</p>
+            </div>
+          </div>
+          <p class="profesor-desc">Conversación, gramática y primeros pasos en programación.</p>
           <div class="etiquetas">
             <span class="etiqueta-modalidad virtual">Virtual</span>
-            <span class="etiqueta-verde">Disponible</span>
+            <span class="etiqueta-ejemplo">Ejemplo</span>
           </div>
-          <a href="pedir-clase.html" data-seccion="pedir-clase" class="enlace-profe">Pedir clase →</a>
+          <a href="pedir-clase.html" data-seccion="pedir-clase" data-profesor="Marta Ruiz" data-profe-materia="Inglés" data-modalidad="Virtual" class="enlace-profe">Elegir profesor →</a>
+        </article>
+
+        <article class="tarjeta profesor" data-materias="Química">
+          <div class="profesor-cabecera">
+            <p class="foto">LQ</p>
+            <div class="profesor-identidad">
+              <h3>Lucía Quispe</h3>
+              <p class="detalle">Química</p>
+            </div>
+          </div>
+          <p class="profesor-desc">Química escolar y preparación para exámenes de admisión.</p>
+          <div class="etiquetas">
+            <span class="etiqueta-modalidad presencial">Presencial</span>
+            <span class="etiqueta-ejemplo">Ejemplo</span>
+          </div>
+          <a href="pedir-clase.html" data-seccion="pedir-clase" data-profesor="Lucía Quispe" data-profe-materia="Química" data-modalidad="Presencial" class="enlace-profe">Elegir profesor →</a>
         </article>
 
       </div>

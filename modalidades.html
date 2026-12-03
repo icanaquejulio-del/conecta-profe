@@ -1,14 +1,24 @@
   <!-- ============ MODALIDADES ============ -->
   <section id="modalidades" class="seccion seccion-clara">
     <div class="contenedor">
-      <span class="kicker">Modalidades</span>
-      <h2>Elige cómo quieres aprender</h2>
-      <p class="nota">Dos formas de aprender. Tú decides cuál va contigo.</p>
+      <header class="seccion-cabecera">
+        <span class="kicker">Modalidades</span>
+        <h2>Elige cómo quieres aprender</h2>
+        <p class="nota">Dos formas de aprender. Tú decides cuál va contigo.</p>
+      </header>
 
       <div class="tarjetas">
 
-        <article class="tarjeta">
-          <p class="icono">01</p>
+        <article class="tarjeta modalidad-card">
+          <div class="modalidad-cabecera">
+            <span class="modalidad-etiqueta">Desde cualquier lugar</span>
+            <span class="modalidad-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M2 20h20"></path>
+              </svg>
+            </span>
+          </div>
           <h3>Virtual</h3>
           <p>Desde casa, con enlace de Zoom, Meet o el que prefieras. Ideal si vives lejos.</p>
           <p class="tarjeta-subtitulo">Qué incluye</p>
@@ -17,20 +27,29 @@
             <li>Ejercicios y materiales</li>
             <li>Duración a acordar</li>
           </ul>
-          <a href="#pedir-clase" data-seccion="pedir-clase" class="enlace-tarjeta">Pedir clase →</a>
+          <a href="#pedir-clase" data-seccion="pedir-clase" data-modalidad="Virtual" class="enlace-tarjeta">Pedir clase virtual →</a>
         </article>
 
-        <article class="tarjeta">
-          <p class="icono">02</p>
+        <article class="tarjeta modalidad-card">
+          <div class="modalidad-cabecera">
+            <span class="modalidad-etiqueta">Cara a cara</span>
+            <span class="modalidad-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5 12 3l9 7.5"></path>
+                <path d="M5 9.5V21h14V9.5"></path>
+                <path d="M9 21v-6h6v6"></path>
+              </svg>
+            </span>
+          </div>
           <h3>Presencial</h3>
-          <p>En tu ciudad o zona, con un profesor cerca de ti. Para aprender cara a cara.</p>
+          <p>Con un profesor que se acerca a ti. Para aprender cara a cara, sin pantallas de por medio.</p>
           <p class="tarjeta-subtitulo">Qué incluye</p>
           <ul class="lista-incluye">
             <li>Clase cara a cara con el profesor</li>
             <li>Ejercicios y materiales</li>
             <li>Duración a acordar</li>
           </ul>
-          <a href="#pedir-clase" data-seccion="pedir-clase" class="enlace-tarjeta">Pedir clase →</a>
+          <a href="#pedir-clase" data-seccion="pedir-clase" data-modalidad="Presencial" class="enlace-tarjeta">Pedir clase presencial →</a>
         </article>
 
       </div>

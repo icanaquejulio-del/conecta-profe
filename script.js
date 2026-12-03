@@ -248,6 +248,29 @@ async function mostrar(clave, guardarHistorial = true) {
 
 /* ---------- 5) Clics en el menú, botones y materias ---------- */
 
+// Si el usuario llega desde una modalidad o desde un profesor,
+// dejamos el formulario con esa elección ya marcada.
+function aplicarPreferencias(elemento) {
+  const modalidad = elemento.dataset.modalidad;
+  const profesor = elemento.dataset.profesor;
+  const materia = elemento.dataset.profeMateria;
+
+  if (modalidad) {
+    const selector = document.getElementById("modalidad");
+    if (selector) selector.value = modalidad;
+  }
+
+  if (materia) {
+    const selector = document.getElementById("materia");
+    if (selector) selector.value = materia;
+  }
+
+  if (profesor) {
+    const selector = document.getElementById("profesor");
+    if (selector) selector.value = profesor;
+  }
+}
+
 document.addEventListener("click", async function (evento) {
 
   // Si el menú está abierto y haces clic fuera de la cabecera, se cierra.
@@ -283,7 +306,11 @@ document.addEventListener("click", async function (evento) {
 
   evento.preventDefault(); // evita que el navegador salte solo con el #
   cerrarMenu();            // en celular el menú se cierra al elegir
-  mostrar(elemento.dataset.seccion);
+  await mostrar(elemento.dataset.seccion);
+
+  if (elemento.dataset.seccion === "pedir-clase") {
+    aplicarPreferencias(elemento);
+  }
 });
 
 
@@ -397,6 +424,7 @@ function inicializarFormulario() {
     const nombre = document.getElementById("nombre").value.trim() || "amigo";
     const materia = document.getElementById("materia").value;
     const modalidad = document.getElementById("modalidad").value;
+    const profesor = document.getElementById("profesor").value;
     const ciudad = document.getElementById("ciudad").value.trim();
     const telefono = document.getElementById("telefono").value.trim();
 
@@ -409,6 +437,7 @@ function inicializarFormulario() {
         "Nombre: " + nombre +
         " · Materia: " + materia +
         " · Modalidad: " + modalidad +
+        " · Profesor: " + (profesor || "Sin preferencia") +
         " · Zona: " + (ciudad || "Por definir") +
         " · WhatsApp: " + (telefono || "No indicado");
       resumen.hidden = false;

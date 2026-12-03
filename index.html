@@ -88,16 +88,27 @@
     <div class="contenedor">
       <span class="etiqueta-hero"><span class="punto-vivo"></span> Clases virtuales y presenciales</span>
 
-      <h1>Aprende con<br><span class="resaltado">el profesor ideal para ti</span></h1>
+      <h1>Aprende con el <span class="resaltado">profesor ideal</span> para ti</h1>
 
       <p class="bajada">
-        Matemáticas, inglés y más. Cerca de tu casa o desde donde estés.
+        Matemáticas, inglés, ciencias y más. Cerca de tu casa o desde donde estés.
         Nosotros te mostramos opciones, <strong>tú decides</strong>.
       </p>
 
       <div class="botones">
-        <button id="btn-ver-profesores" data-seccion="profesores" class="boton boton-azul">Ver profesores →</button>
-        <a href="#pedir-clase" data-seccion="pedir-clase" class="boton boton-blanco">Pedir clase →</a>
+        <a href="#pedir-clase" data-seccion="pedir-clase" class="boton boton-azul">Pedir mi clase →</a>
+        <button id="btn-ver-profesores" type="button" data-seccion="profesores" class="boton boton-blanco">Ver profesores</button>
+      </div>
+
+      <div class="hero-materias">
+        <span class="hero-materias-label">¿Qué materia buscas reforzar?</span>
+        <div class="chips" role="group" aria-label="Materias para pedir clase">
+          <button type="button" class="chip" data-materia="Matemáticas">Matemáticas</button>
+          <button type="button" class="chip" data-materia="Inglés">Inglés</button>
+          <button type="button" class="chip" data-materia="Física">Física</button>
+          <button type="button" class="chip" data-materia="Química">Química</button>
+          <button type="button" class="chip" data-materia="Programación">Programación</button>
+        </div>
       </div>
     </div>
   </section>
@@ -105,9 +116,11 @@
   <!-- ============ CÓMO FUNCIONA (ahora vive aquí, en el index) ============ -->
   <section class="seccion seccion-clara">
     <div class="contenedor">
-      <span class="kicker">El proceso</span>
-      <h2>¿Cómo funciona?</h2>
-      <p class="nota">Así queremos que funcione cuando tengamos todos los datos.</p>
+      <header class="seccion-cabecera">
+        <span class="kicker">El proceso</span>
+        <h2>¿Cómo funciona?</h2>
+        <p class="nota">Un proceso simple: nos cuentas qué necesitas, ves opciones y eliges. Sin compromiso.</p>
+      </header>
 
       <div class="pasos">
         <article class="paso">
@@ -142,21 +155,23 @@
   <!-- ============ PIE ============ -->
   <footer>
     <div class="contenedor">
-      <p class="pie-marca">
-        <strong>Conecta Profe</strong>
-        <span>Clases particulares · Virtual y presencial</span>
-      </p>
+      <div class="pie-superior">
+        <p class="pie-marca">
+          <strong>Conecta Profe</strong>
+          <span>Clases particulares · Virtual y presencial</span>
+        </p>
 
-      <nav class="enlaces-pie" aria-label="Enlaces del pie">
-        <a href="index.html" data-seccion="inicio">Inicio</a>
-        <a href="materias.html" data-seccion="materias">Materias</a>
-        <a href="modalidades.html" data-seccion="modalidades">Modalidades</a>
-        <a href="profesores.html" data-seccion="profesores">Profesores</a>
-        <a href="#pedir-clase" data-seccion="pedir-clase">Pedir clase</a>
-      </nav>
+        <nav class="enlaces-pie" aria-label="Enlaces del pie">
+          <a href="index.html" data-seccion="inicio">Inicio</a>
+          <a href="materias.html" data-seccion="materias">Materias</a>
+          <a href="modalidades.html" data-seccion="modalidades">Modalidades</a>
+          <a href="profesores.html" data-seccion="profesores">Profesores</a>
+          <a href="#pedir-clase" data-seccion="pedir-clase">Pedir clase</a>
+        </nav>
+      </div>
 
       <!-- El año lo pondrá el JavaScript automáticamente -->
-      <p>© <span id="anio"></span> Conecta Profe.</p>
+      <p class="pie-copy">© <span id="anio"></span> Conecta Profe. Todos los derechos reservados.</p>
     </div>
   </footer>
 

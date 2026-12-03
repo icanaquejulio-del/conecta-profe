@@ -1,58 +1,104 @@
   <!-- ============ PEDIR CLASE / FORMULARIO ============ -->
   <section id="pedir-clase" class="seccion">
     <div class="contenedor">
-      <span class="kicker">Solicitud</span>
-      <h2>Pide tu clase</h2>
-      <p class="nota">Llena el formulario. Por ahora solo es una demostración: no envía nada a ningún servidor.</p>
+      <header class="seccion-cabecera">
+        <span class="kicker">Solicitud</span>
+        <h2>Pide tu clase</h2>
+        <p class="nota">Llena el formulario. Por ahora solo es una demostración: no envía nada a ningún servidor.</p>
+      </header>
 
-      <form id="formulario" class="formulario">
-        <label>
-          Tu nombre
-          <input id="nombre" name="nombre" type="text" placeholder="Ej. Juan Pérez" autocomplete="name" maxlength="60" required>
-          <small class="campo-error" id="error-nombre" aria-live="polite"></small>
-        </label>
+      <div class="solicitud-grid">
 
-        <label>
-          WhatsApp
-          <input id="telefono" name="telefono" type="tel" placeholder="987654321" inputmode="numeric" autocomplete="tel" maxlength="15" required>
-          <small class="campo-error" id="error-telefono" aria-live="polite"></small>
-        </label>
+        <!-- Panel de contexto: explica el proceso sin prometer de más -->
+        <aside class="solicitud-info">
+          <h3>Así será el proceso</h3>
+          <ol class="lista-proceso">
+            <li>
+              <span class="lista-proceso-num">1</span>
+              <div>
+                <strong>Cuéntanos qué necesitas</strong>
+                <p>Materia, modalidad y zona para la clase.</p>
+              </div>
+            </li>
+            <li>
+              <span class="lista-proceso-num">2</span>
+              <div>
+                <strong>Revisa las opciones</strong>
+                <p>Te mostraremos profesores mientras llega la información real.</p>
+              </div>
+            </li>
+            <li>
+              <span class="lista-proceso-num">3</span>
+              <div>
+                <strong>Elige a tu profesor</strong>
+                <p>Tú decides con quién empezar. Nosotros solo mostramos opciones.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="solicitud-aviso">La última palabra siempre es tuya.</p>
+        </aside>
 
-        <label>
-          Materia
-          <select id="materia" name="materia">
-            <option>Matemáticas</option>
-            <option>Física</option>
-            <option>Inglés</option>
-            <option>Programación</option>
-            <option>Química</option>
-            <option>Otra</option>
-          </select>
-        </label>
+        <form id="formulario" class="formulario">
+          <label>
+            Tu nombre
+            <input id="nombre" name="nombre" type="text" placeholder="Ej. Juan Pérez" autocomplete="name" maxlength="60" required>
+            <small class="campo-error" id="error-nombre" aria-live="polite"></small>
+          </label>
 
-        <label>
-          Modalidad
-          <select id="modalidad" name="modalidad">
-            <option>Presencial</option>
-            <option>Virtual</option>
-          </select>
-        </label>
+          <label>
+            WhatsApp
+            <input id="telefono" name="telefono" type="tel" placeholder="987654321" inputmode="numeric" autocomplete="tel" maxlength="15" required>
+            <small class="campo-error" id="error-telefono" aria-live="polite"></small>
+          </label>
 
-        <label class="completo">
-          Tu zona o ciudad
-          <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Miraflores, Lima" autocomplete="address-level2" maxlength="80" required>
-          <small class="campo-error" id="error-ciudad" aria-live="polite"></small>
-        </label>
+          <label>
+            Materia
+            <select id="materia" name="materia">
+              <option>Matemáticas</option>
+              <option>Física</option>
+              <option>Inglés</option>
+              <option>Programación</option>
+              <option>Química</option>
+              <option>Otra</option>
+            </select>
+          </label>
 
-        <label class="completo">
-          Cuéntanos un poco más
-          <textarea id="notas" name="notas" rows="3" maxlength="300" placeholder="Ej. Quiero reforzar álgebra para un examen"></textarea>
-        </label>
+          <label>
+            Modalidad
+            <select id="modalidad" name="modalidad">
+              <option>Virtual</option>
+              <option>Presencial</option>
+            </select>
+          </label>
 
-        <p id="contador" class="contador">0/300</p>
+          <label>
+            Profesor (opcional)
+            <select id="profesor" name="profesor">
+              <option value="">Sin preferencia</option>
+              <option>Ana García</option>
+              <option>Luis Pérez</option>
+              <option>Marta Ruiz</option>
+              <option>Lucía Quispe</option>
+            </select>
+          </label>
 
-        <button class="boton boton-azul completo" type="submit">Enviar solicitud →</button>
-      </form>
+          <label>
+            Tu zona o ciudad
+            <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Miraflores, Lima" autocomplete="address-level2" maxlength="80" required>
+            <small class="campo-error" id="error-ciudad" aria-live="polite"></small>
+          </label>
+
+          <label class="completo">
+            Cuéntanos un poco más
+            <textarea id="notas" name="notas" rows="3" maxlength="300" placeholder="Ej. Quiero reforzar álgebra para un examen"></textarea>
+          </label>
+
+          <p id="contador" class="contador">0/300</p>
+
+          <button class="boton boton-azul completo" type="submit">Enviar solicitud →</button>
+        </form>
+
+      </div>
 
       <!-- Resumen de lo que elegiste (lo llena el JavaScript al enviar) -->
       <div id="resumen" class="resumen" hidden>

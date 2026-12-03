@@ -1,50 +1,52 @@
   <!-- ============ MATERIAS ============ -->
   <section id="materias" class="seccion">
     <div class="contenedor">
-      <span class="kicker">Materias</span>
-      <h2>Materias disponibles</h2>
-      <p class="nota">Haz clic en una y abriremos el formulario con esa materia.</p>
+      <header class="seccion-cabecera">
+        <span class="kicker">Materias</span>
+        <h2>Materias disponibles</h2>
+        <p class="nota">Haz clic en una materia y abriremos el formulario con esa materia ya elegida.</p>
+      </header>
 
       <!-- Cada tarjeta es un botón. data-materia le dice al JS qué materia elegir. -->
       <div class="materias-grid">
 
         <button type="button" data-materia="Matemáticas" class="materia-card">
-          <span class="materia-num">01</span>
+          <span class="materia-categoria">Ciencias</span>
           <strong>Matemáticas</strong>
           <span class="materia-desc">Álgebra, geometría y trigonometría.</span>
           <span class="materia-ir">Pedir clase →</span>
         </button>
 
         <button type="button" data-materia="Física" class="materia-card">
-          <span class="materia-num">02</span>
+          <span class="materia-categoria">Ciencias</span>
           <strong>Física</strong>
-          <span class="materia-desc">Mecánica, electricidad y problemas.</span>
+          <span class="materia-desc">Mecánica, electricidad y resolución de problemas.</span>
+          <span class="materia-ir">Pedir clase →</span>
+        </button>
+
+        <button type="button" data-materia="Química" class="materia-card">
+          <span class="materia-categoria">Ciencias</span>
+          <strong>Química</strong>
+          <span class="materia-desc">Ecuaciones, reactivos y laboratorio.</span>
           <span class="materia-ir">Pedir clase →</span>
         </button>
 
         <button type="button" data-materia="Inglés" class="materia-card">
-          <span class="materia-num">03</span>
+          <span class="materia-categoria">Idiomas</span>
           <strong>Inglés</strong>
           <span class="materia-desc">Conversación, gramática y exámenes.</span>
           <span class="materia-ir">Pedir clase →</span>
         </button>
 
         <button type="button" data-materia="Programación" class="materia-card">
-          <span class="materia-num">04</span>
+          <span class="materia-categoria">Tecnología</span>
           <strong>Programación</strong>
           <span class="materia-desc">Web, lógica y bases de datos.</span>
           <span class="materia-ir">Pedir clase →</span>
         </button>
 
-        <button type="button" data-materia="Química" class="materia-card">
-          <span class="materia-num">05</span>
-          <strong>Química</strong>
-          <span class="materia-desc">Ecuaciones, reactivos y laboratorio.</span>
-          <span class="materia-ir">Pedir clase →</span>
-        </button>
-
         <button type="button" data-materia="Otra" class="materia-card">
-          <span class="materia-num">06</span>
+          <span class="materia-categoria">Personalizada</span>
           <strong>Otra materia</strong>
           <span class="materia-desc">Cuéntanos qué necesitas aprender.</span>
           <span class="materia-ir">Pedir clase →</span>
