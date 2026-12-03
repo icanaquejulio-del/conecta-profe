@@ -4,7 +4,7 @@
       <header class="seccion-cabecera">
         <span class="kicker">Solicitud</span>
         <h2>Pide tu clase</h2>
-        <p class="nota">Llena el formulario. Por ahora solo es una demostración: no envía nada a ningún servidor.</p>
+        <p class="nota">Llena el formulario y revisa tu solicitud. Cuando conectemos el sistema, lo enviaremos automáticamente.</p>
       </header>
 
       <div class="solicitud-grid">
@@ -38,7 +38,7 @@
           <p class="solicitud-aviso">La última palabra siempre es tuya.</p>
         </aside>
 
-        <form id="formulario" class="formulario">
+        <form id="formulario" class="formulario" novalidate>
           <label>
             Tu nombre
             <input id="nombre" name="nombre" type="text" placeholder="Ej. Juan Pérez" autocomplete="name" maxlength="60" required>
@@ -107,7 +107,7 @@
         <button id="btn-copiar" class="btn-copiar" type="button">Copiar mensaje</button>
       </div>
 
-      <p class="ayuda">Cuando esté listo el WhatsApp, te escribiremos para confirmar.</p>
+      <p class="ayuda">Por ahora puedes copiar el mensaje. Más adelante se enviará automáticamente al conectar el sistema.</p>
 
       <!-- Aquí el JavaScript escribirá un mensaje -->
       <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>

@@ -418,19 +418,51 @@ function inicializarFormulario() {
     });
   }
 
+  function validarCampo(input, error, esTelefono) {
+    const valor = input.value.trim();
+    let aviso = "";
+
+    if (!valor) {
+      aviso = "Este dato es obligatorio";
+    } else if (esTelefono && !/^\d{7,15}$/.test(valor.replace(/\s/g, ""))) {
+      aviso = "Escribe un número de 7 a 15 dígitos";
+    }
+
+    input.classList.toggle("invalido", Boolean(aviso));
+    input.setAttribute("aria-invalid", aviso ? "true" : "false");
+    error.textContent = aviso;
+    return !aviso;
+  }
+
   formulario.addEventListener("submit", function (evento) {
     evento.preventDefault(); // no recargar la página
 
-    const nombre = document.getElementById("nombre").value.trim() || "amigo";
+    const nombreInput = document.getElementById("nombre");
+    const telefonoInput = document.getElementById("telefono");
+    const ciudadInput = document.getElementById("ciudad");
+    const nombreOk = validarCampo(nombreInput, document.getElementById("error-nombre"), false);
+    const telefonoOk = validarCampo(telefonoInput, document.getElementById("error-telefono"), true);
+    const ciudadOk = validarCampo(ciudadInput, document.getElementById("error-ciudad"), false);
+
+    if (!nombreOk || !telefonoOk || !ciudadOk) {
+      const primero = [nombreInput, telefonoInput, ciudadInput].find(function (input) {
+        return input.classList.contains("invalido");
+      });
+      if (primero) primero.focus();
+      if (mensaje) mensaje.textContent = "Revisa los campos marcados antes de enviar.";
+      return;
+    }
+
+    const nombre = nombreInput.value.trim();
     const materia = document.getElementById("materia").value;
     const modalidad = document.getElementById("modalidad").value;
     const profesor = document.getElementById("profesor").value;
-    const ciudad = document.getElementById("ciudad").value.trim();
-    const telefono = document.getElementById("telefono").value.trim();
+    const ciudad = ciudadInput.value.trim();
+    const telefono = telefonoInput.value.trim().replace(/\s/g, "");
 
     mensaje.textContent =
       "¡Gracias, " + nombre + "! Tu solicitud de " + materia + " está lista. " +
-      "(Por ahora es una demostración: todavía no se envía a ningún servidor.)";
+      "Por ahora puedes copiar el mensaje; cuando conectemos el sistema, se enviará automáticamente.";
 
     if (resumen && resumenTexto) {
       resumenTexto.textContent =
@@ -438,12 +470,21 @@ function inicializarFormulario() {
         " · Materia: " + materia +
         " · Modalidad: " + modalidad +
         " · Profesor: " + (profesor || "Sin preferencia") +
-        " · Zona: " + (ciudad || "Por definir") +
-        " · WhatsApp: " + (telefono || "No indicado");
+        " · Zona: " + ciudad +
+        " · WhatsApp: " + telefono;
       resumen.hidden = false;
     }
 
     formulario.reset();
+    campos.forEach(function (campo) {
+      const input = document.getElementById(campo.id);
+      const error = document.getElementById(campo.error);
+      if (input) {
+        input.classList.remove("invalido");
+        input.removeAttribute("aria-invalid");
+      }
+      if (error) error.textContent = "";
+    });
     if (contador) contador.textContent = "0/300";
   });
 }
