@@ -17,3 +17,7 @@ FRONTEND_ORIGINS = [
     ).split(",")
     if origen.strip()
 ]
+
+# Clave simple para ver solicitudes en el panel /admin.
+# Cámbiala en .env antes de usarlo en serio.
+ADMIN_CLAVE = os.getenv("ADMIN_CLAVE", "conecta2026")

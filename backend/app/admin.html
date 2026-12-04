@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de solicitudes | Conecta Profe</title>
+  <style>
+    :root { --azul:#2563eb; --azul-oscuro:#1e40af; --fondo:#f6f8fc; --texto:#1f2937; --gris:#475569; --borde:#e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Arial, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.5; padding: 24px; }
+    .contenedor { max-width: 1100px; margin: 0 auto; }
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    .sub { color: var(--gris); margin-bottom: 20px; }
+    .panel, .tabla-wrap { background: #fff; border: 1px solid var(--borde); border-radius: 14px; box-shadow: 0 6px 16px rgba(15,23,42,.05); }
+    .panel { padding: 18px; margin-bottom: 18px; display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; flex: 1; min-width: 220px; }
+    input { padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+    input:focus { outline: 3px solid rgba(37,99,235,.2); border-color: var(--azul); }
+    button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 11px 16px; cursor: pointer; background: var(--azul); color: #fff; }
+    button:hover { background: var(--azul-oscuro); }
+    #estado { width: 100%; font-size: 14px; color: var(--gris); min-height: 21px; }
+    #estado.error { color: #b91c1c; }
+    .tabla-wrap { overflow: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; font-size: 14px; }
+    th { background: #eff6ff; color: #1e3a8a; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; position: sticky; top: 0; }
+    tr:last-child td { border-bottom: 0; }
+    .vacio { padding: 24px; color: var(--gris); text-align: center; }
+    @media (max-width: 640px) { body { padding: 16px; } h1 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Panel de solicitudes</h1>
+    <p class="sub">Aquí puedes ver las solicitudes que llegan desde “Pedir clase”.</p>
+
+    <div class="panel">
+      <label>
+        Clave de administrador
+        <input id="clave" type="password" autocomplete="current-password" placeholder="Escribe la clave">
+      </label>
+      <button id="btn-ver" type="button">Ver solicitudes</button>
+      <p id="estado" aria-live="polite"></p>
+    </div>
+
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Nombre</th>
+            <th>WhatsApp</th>
+            <th>Materia</th>
+            <th>Modalidad</th>
+            <th>Profesor</th>
+            <th>Zona</th>
+            <th>Notas</th>
+          </tr>
+        </thead>
+        <tbody id="tabla">
+          <tr><td class="vacio" colspan="9">Ingresa la clave y pulsa “Ver solicitudes”.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const clave = document.getElementById('clave');
+    const btn = document.getElementById('btn-ver');
+    const estado = document.getElementById('estado');
+    const tabla = document.getElementById('tabla');
+
+    function escapar(texto) {
+      return String(texto)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fechaBonita(valor) {
+      const fecha = new Date(valor);
+      if (Number.isNaN(fecha.getTime())) return valor || '-';
+      return fecha.toLocaleString('es-PE');
+    }
+
+    async function cargar() {
+      const valor = clave.value.trim();
+      if (!valor) {
+        estado.textContent = 'Escribe la clave.';
+        estado.className = 'error';
+        return;
+      }
+
+      btn.disabled = true;
+      estado.textContent = 'Cargando solicitudes...';
+      estado.className = '';
+
+      try {
+        const resp = await fetch('/api/solicitudes', {
+          headers: { 'X-Admin-Clave': valor }
+        });
+
+        if (!resp.ok) {
+          throw new Error(resp.status === 401 ? 'Clave incorrecta.' : 'No se pudieron cargar las solicitudes.');
+        }
+
+        const datos = await resp.json();
+        if (!datos.length) {
+          tabla.innerHTML = '<tr><td class="vacio" colspan="9">Todavía no hay solicitudes.</td></tr>';
+          estado.textContent = '0 solicitudes.';
+          return;
+        }
+
+        tabla.innerHTML = datos.map(s => `
+          <tr>
+            <td>${s.id}</td>
+            <td>${escapar(fechaBonita(s.creada_en))}</td>
+            <td>${escapar(s.nombre)}</td>
+            <td>${escapar(s.telefono)}</td>
+            <td>${escapar(s.materia)}</td>
+            <td>${escapar(s.modalidad)}</td>
+            <td>${escapar(s.profesor || 'Sin preferencia')}</td>
+            <td>${escapar(s.ciudad)}</td>
+            <td>${escapar(s.notas || '-')}</td>
+          </tr>
+        `).join('');
+        estado.textContent = datos.length + ' solicitud(es) cargada(s).';
+      } catch (error) {
+        estado.textContent = error.message;
+        estado.className = 'error';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    btn.addEventListener('click', cargar);
+    clave.addEventListener('keydown', (e) => { if (e.key === 'Enter') cargar(); });
+  </script>
+</body>
+</html>
